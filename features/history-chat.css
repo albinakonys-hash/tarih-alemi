@@ -31,3 +31,8 @@
 .hai-model[data-mode=failed]{background:#f2e2d9;color:#713d27}
 .hai-model[data-mode=loading]{background:#f0e2c7}
 @media(max-width:500px){.hai-model{padding:8px 10px}.hai-model-line{gap:6px}.hai-load{padding:7px 8px}}
+.hai-sources strong{display:block;margin-bottom:7px;font-size:12px;color:#48613c}
+.hai-source{display:flex;flex-direction:column;gap:4px;padding:7px 0;border-top:1px solid #e3d1b8}
+.hai-source a{color:#77542e;font-weight:700;text-decoration:underline;overflow-wrap:anywhere}
+.hai-source small{font-size:10px;color:#81715f;line-height:1.4}
+.hai-source div{font-size:12px;line-height:1.5}
