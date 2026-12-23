@@ -30,18 +30,22 @@ if(standalone){
 const lang=()=>{const l=window.historyLanguage?.()||document.documentElement.lang;return C[l]?l:'kk'};
 const ix=l=>({kk:0,ru:1,en:2}[l]);
 const $=id=>document.getElementById(id);
-for(const [key,id,target] of routes){const a=document.createElement('a');a.id=id;a.className='history-assistant';a.href=target;a.onclick=()=>nav.classList.remove('open');if(key===page)a.setAttribute('aria-current','page');nav.append(a)}
-function navLabels(){const l=lang(),n=names[l];for(const [key,id] of routes)$(id).textContent=n[key];if(standalone){for(const [id,key] of [['hx-home','home'],['hx-back','home'],['hx-brand','site'],['hx-sub','sub'],['hx-language','language']])if($(id))$(id).textContent=n[key];header.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===l)));document.title=n[page]+' — '+n.site;}}
+// Keep feature navigation separate from the fixed-position Tarih AI widget.
+const featureNav=document.createElement('div');featureNav.className='hx-feature-nav';featureNav.setAttribute('role','navigation');
+const featureInner=document.createElement('div');featureInner.className='hx-feature-inner';featureNav.append(featureInner);header.after(featureNav);
+for(const [key,id,target] of routes){const a=document.createElement('a');a.id=id;a.className='hx-feature-link';a.href=target;a.onclick=()=>nav.classList.remove('open');if(key===page)a.setAttribute('aria-current','page');featureInner.append(a)}
+
+function navLabels(){const l=lang(),n=names[l];featureNav.setAttribute('aria-label',({kk:'Қосымша бөлімдер',ru:'Дополнительные разделы',en:'More sections'})[l]);for(const [key,id] of routes)$(id).textContent=n[key];if(standalone){for(const [id,key] of [['hx-home','home'],['hx-back','home'],['hx-brand','site'],['hx-sub','sub'],['hx-language','language']])if($(id))$(id).textContent=n[key];header.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===l)));document.title=n[page]+' — '+n.site;}}
 document.addEventListener('history-language-change',navLabels);navLabels();
 if(!standalone){
  const old=routes.find(r=>location.hash==='#history-'+r[0]);
  if(old)location.replace(old[2]);
  return;
 }
-const today=document.createElement('section');today.id='history-today';today.className='section history-assistant';
+const today=document.createElement('section');today.id='history-today';today.className='section hx-feature-section';
 today.innerHTML='<div class="hx-heading"><h1 id="hx-today-title"></h1><div class="hx-controls"><time class="hx-date" id="hx-date"></time><button type="button" class="hx-control" id="hx-refresh"></button></div></div><p class="lead" id="hx-today-lead"></p><div class="rule"></div><div id="hx-events" class="hx-grid"></div><p id="hx-day-status" class="hx-status" role="status"></p><a class="hx-source" id="hx-day-link" target="_blank" rel="noopener noreferrer"></a>';
 if(page==='today')main.append(today);
-const guide=document.createElement('section');guide.id='history-guide';guide.className='section history-assistant';
+const guide=document.createElement('section');guide.id='history-guide';guide.className='section hx-feature-section';
 guide.innerHTML='<h1 id="hx-guide-title"></h1><p class="lead" id="hx-guide-lead"></p><div class="rule"></div><div class="hx-guide"><div id="hx-topics" class="hx-topics" role="group"></div><div class="hx-guide-detail"><h3 id="hx-story-title"></h3><p id="hx-story-text"></p><div class="hx-controls"><button id="hx-listen" class="hx-control" type="button"></button><button id="hx-stop" class="hx-control" type="button" disabled></button></div><div id="hx-guide-status" class="hx-status" role="status"></div></div></div>';
 if(page==='guide')main.append(guide);
 let topic=0, speaking=false, utterance=null, speechStatus='',requestId=0,lastDay='',lastLang='',searchController=null;
@@ -101,7 +105,7 @@ const gameFacts=[
  [1995,'Қазақстанның қазіргі Конституциясының қабылдануы','Принятие действующей Конституции Казахстана','Adoption of Kazakhstan’s current Constitution'],
  [2017,'Астанада EXPO көрмесінің өтуі','Проведение EXPO в Астане','EXPO exhibition in Astana']
 ];
-const game=document.createElement('section');game.id='history-game';game.className='section history-assistant';
+const game=document.createElement('section');game.id='history-game';game.className='section hx-feature-section';
 game.innerHTML='<h1 id="hx-game-title"></h1><p class="lead" id="hx-game-lead"></p><div class="rule"></div><div class="hx-game-panel"><div class="hx-game-top"><div><strong id="hx-game-score"></strong><span id="hx-game-errors"></span></div><button type="button" class="hx-control" id="hx-game-restart"></button></div><progress id="hx-game-progress" max="5" value="0"></progress><div class="hx-game-board"><div><h3 id="hx-game-events-label"></h3><div id="hx-game-events" class="hx-game-list"></div></div><div><h3 id="hx-game-years-label"></h3><div id="hx-game-years" class="hx-game-list"></div></div></div><div id="hx-game-feedback" class="hx-game-feedback" aria-live="polite" role="status"></div></div>';
 if(page==='game')main.append(game);
 const shuffle=arr=>{const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
