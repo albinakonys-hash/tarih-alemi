@@ -12,8 +12,8 @@ const facts={
 const main=document.querySelector('main'),header=document.querySelector('.history-tools'),nav=document.querySelector('#links');
 if(!main||!header||!nav)return;
 const page=document.body.dataset.historyPage||'home';
-const routes=[['today','hx-nav-day','history-today.html'],['game','hx-nav-game','history-game.html'],['achievements','hx-nav-achievements','history-achievements.html']];
-const names={kk:{achievements:'Жетістіктер',home:'Басты бет',today:'Бүгін тарихта',game:'Тарихи ойын',site:'ТАРИХ ӘЛЕМІ',sub:'ИНТЕРАКТИВТІ ЭНЦИКЛОПЕДИЯ',language:'Тіл'},ru:{achievements:'Достижения',home:'Главная',today:'Сегодня в истории',game:'Историческая игра',site:'МИР ИСТОРИИ',sub:'ИНТЕРАКТИВНАЯ ЭНЦИКЛОПЕДИЯ',language:'Язык'},en:{achievements:'Achievements',home:'Home',today:'Today in history',game:'History match',site:'WORLD OF HISTORY',sub:'INTERACTIVE ENCYCLOPEDIA',language:'Language'}};
+const routes=[['today','hx-nav-day','history-today.html'],['game','hx-nav-game','history-game.html'],['achievements','hx-nav-achievements','history-achievements.html'],['museum','hx-nav-museum','history-museum.html'],['time','hx-nav-time','history-time.html'],['compare','hx-nav-compare','history-compare.html']];
+const names={kk:{museum:'Музей',time:'Уақыт машинасы',compare:'Бұрын және қазір',achievements:'Жетістіктер',home:'Басты бет',today:'Бүгін тарихта',game:'Тарихи ойын',site:'ТАРИХ ӘЛЕМІ',sub:'ИНТЕРАКТИВТІ ЭНЦИКЛОПЕДИЯ',language:'Тіл'},ru:{museum:'Музей',time:'Машина времени',compare:'Тогда и сейчас',achievements:'Достижения',home:'Главная',today:'Сегодня в истории',game:'Историческая игра',site:'МИР ИСТОРИИ',sub:'ИНТЕРАКТИВНАЯ ЭНЦИКЛОПЕДИЯ',language:'Язык'},en:{museum:'Museum',time:'Time machine',compare:'Then and now',achievements:'Achievements',home:'Home',today:'Today in history',game:'History match',site:'WORLD OF HISTORY',sub:'INTERACTIVE ENCYCLOPEDIA',language:'Language'}};
 const standalone=routes.some(r=>r[0]===page);
 if(standalone){
  let initial='kk';try{const saved=localStorage.getItem('tarih-language');if(C[saved])initial=saved}catch{}
