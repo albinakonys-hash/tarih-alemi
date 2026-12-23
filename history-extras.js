@@ -16,18 +16,34 @@ const facts={
 '12-23':[[1947,['Алғашқы транзистордың көрсетілімі','Демонстрация первого транзистора','Demonstration of the first transistor'],['Джон Бардин мен Уолтер Браттейн Bell зертханасында жаңа электрондық құрылғыны көрсетті.','Джон Бардин и Уолтер Браттейн представили новое электронное устройство в Bell Labs.','John Bardeen and Walter Brattain presented their new electronic device at Bell Labs.'],'https://www.computerhistory.org/tdih/december/23/'],[1913,['АҚШ Федералдық резерв жүйесінің құрылуы','Создание Федеральной резервной системы США','Creation of the US Federal Reserve System'],['Президент Вудро Вильсон АҚШ орталық банк жүйесінің негізін қалаған заңға қол қойды.','Президент Вудро Вильсон подписал закон, положивший начало центральной банковской системе США.','President Woodrow Wilson signed the law that established the US central banking system.'],'https://www.federalreservehistory.org/essays/federal-reserve-act-signed']],
 '12-16':[[1991,['Қазақстанның тәуелсіздігі','Независимость Казахстана','Kazakhstan’s independence'],['Мемлекеттік тәуелсіздік туралы конституциялық заң қабылданды.','Принят конституционный закон о государственной независимости.','The constitutional law on state independence was adopted.'],'https://adilet.zan.kz/kaz/docs/Z910004400_']]
 };
-const main=document.querySelector('main'), header=document.querySelector('.history-tools'),nav=document.querySelector('#links');
-if(!main||!header||document.querySelector('#history-today'))return;
+const main=document.querySelector('main'),header=document.querySelector('.history-tools'),nav=document.querySelector('#links');
+if(!main||!header||!nav)return;
+const page=document.body.dataset.historyPage||'home';
+const routes=[['today','hx-nav-day','history-today.html'],['guide','hx-nav-guide','history-guide.html'],['game','hx-nav-game','history-game.html']];
+const names={kk:{home:'Басты бет',today:'Бүгін тарихта',guide:'Аудиогид',game:'Тарихи ойын',site:'ТАРИХ ӘЛЕМІ',sub:'ИНТЕРАКТИВТІ ЭНЦИКЛОПЕДИЯ',language:'Тіл'},ru:{home:'Главная',today:'Сегодня в истории',guide:'Аудиогид',game:'Историческая игра',site:'МИР ИСТОРИИ',sub:'ИНТЕРАКТИВНАЯ ЭНЦИКЛОПЕДИЯ',language:'Язык'},en:{home:'Home',today:'Today in history',guide:'Audio guide',game:'History match',site:'WORLD OF HISTORY',sub:'INTERACTIVE ENCYCLOPEDIA',language:'Language'}};
+const standalone=routes.some(r=>r[0]===page);
+if(standalone){
+ let initial='kk';try{const saved=localStorage.getItem('tarih-language');if(C[saved])initial=saved}catch{}
+ window.historyLanguage=()=>initial;document.documentElement.lang=initial;
+ header.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(!b||!C[b.dataset.lang])return;initial=b.dataset.lang;document.documentElement.lang=initial;try{localStorage.setItem('tarih-language',initial)}catch{}document.dispatchEvent(new Event('history-language-change'))});
+}
 const lang=()=>{const l=window.historyLanguage?.()||document.documentElement.lang;return C[l]?l:'kk'};
 const ix=l=>({kk:0,ru:1,en:2}[l]);
 const $=id=>document.getElementById(id);
+for(const [key,id,target] of routes){const a=document.createElement('a');a.id=id;a.className='history-assistant';a.href=target;a.onclick=()=>nav.classList.remove('open');if(key===page)a.setAttribute('aria-current','page');nav.append(a)}
+function navLabels(){const l=lang(),n=names[l];for(const [key,id] of routes)$(id).textContent=n[key];if(standalone){for(const [id,key] of [['hx-home','home'],['hx-back','home'],['hx-brand','site'],['hx-sub','sub'],['hx-language','language']])if($(id))$(id).textContent=n[key];header.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===l)));document.title=n[page]+' — '+n.site;}}
+document.addEventListener('history-language-change',navLabels);navLabels();
+if(!standalone){
+ const old=routes.find(r=>location.hash==='#history-'+r[0]);
+ if(old)location.replace(old[2]);
+ return;
+}
 const today=document.createElement('section');today.id='history-today';today.className='section history-assistant';
-today.innerHTML='<div class="hx-heading"><h2 id="hx-today-title"></h2><div class="hx-controls"><time class="hx-date" id="hx-date"></time><button type="button" class="hx-control" id="hx-refresh"></button></div></div><p class="lead" id="hx-today-lead"></p><div class="rule"></div><div id="hx-events" class="hx-grid"></div><p id="hx-day-status" class="hx-status" role="status"></p><a class="hx-source" id="hx-day-link" target="_blank" rel="noopener noreferrer"></a>';
-main.prepend(today);
+today.innerHTML='<div class="hx-heading"><h1 id="hx-today-title"></h1><div class="hx-controls"><time class="hx-date" id="hx-date"></time><button type="button" class="hx-control" id="hx-refresh"></button></div></div><p class="lead" id="hx-today-lead"></p><div class="rule"></div><div id="hx-events" class="hx-grid"></div><p id="hx-day-status" class="hx-status" role="status"></p><a class="hx-source" id="hx-day-link" target="_blank" rel="noopener noreferrer"></a>';
+if(page==='today')main.append(today);
 const guide=document.createElement('section');guide.id='history-guide';guide.className='section history-assistant';
-guide.innerHTML='<h2 id="hx-guide-title"></h2><p class="lead" id="hx-guide-lead"></p><div class="rule"></div><div class="hx-guide"><div id="hx-topics" class="hx-topics" role="group"></div><div class="hx-guide-detail"><h3 id="hx-story-title"></h3><p id="hx-story-text"></p><div class="hx-controls"><button id="hx-listen" class="hx-control" type="button"></button><button id="hx-stop" class="hx-control" type="button" disabled></button></div><div id="hx-guide-status" class="hx-status" role="status"></div></div></div>';
-today.after(guide);
-if(nav){for(const [id,target] of [['hx-nav-day','#history-today'],['hx-nav-guide','#history-guide'],['hx-nav-game','#history-game']]){const a=document.createElement('a');a.id=id;a.className='history-assistant';a.href=target;a.onclick=()=>nav.classList.remove('open');nav.append(a)}}
+guide.innerHTML='<h1 id="hx-guide-title"></h1><p class="lead" id="hx-guide-lead"></p><div class="rule"></div><div class="hx-guide"><div id="hx-topics" class="hx-topics" role="group"></div><div class="hx-guide-detail"><h3 id="hx-story-title"></h3><p id="hx-story-text"></p><div class="hx-controls"><button id="hx-listen" class="hx-control" type="button"></button><button id="hx-stop" class="hx-control" type="button" disabled></button></div><div id="hx-guide-status" class="hx-status" role="status"></div></div></div>';
+if(page==='guide')main.append(guide);
 let topic=0, speaking=false, utterance=null, speechStatus='',requestId=0,lastDay='',lastLang='',searchController=null;
 const synth=window.speechSynthesis;
 function guideLabels(){const c=C[lang()];$('hx-guide-status').textContent=speechStatus?c[speechStatus]:'';$('hx-listen').disabled=speaking;$('hx-stop').disabled=!speaking}
@@ -36,7 +52,7 @@ function selectGuide(n){stopVoice();topic=n;renderGuide()}
 function renderGuide(){const l=lang(),c=C[l];$('hx-topics').replaceChildren();$('hx-topics').setAttribute('aria-label',c.topics);
 guides.forEach((row,n)=>{const b=document.createElement('button');b.type='button';b.className='hx-control';b.textContent=row[ix(l)][0];b.setAttribute('aria-pressed',String(n===topic));b.onclick=()=>selectGuide(n);$('hx-topics').append(b)});
 const [title,story]=guides[topic][ix(l)];$('hx-story-title').textContent=title;$('hx-story-text').textContent=story;$('hx-listen').textContent=c.listen;$('hx-stop').textContent=c.stop;guideLabels()}
-$('hx-stop').onclick=stopVoice;
+if(page==='guide'){$('hx-stop').onclick=stopVoice;
 $('hx-listen').onclick=()=>{stopVoice();const l=lang();if(!synth||!window.SpeechSynthesisUtterance){speechStatus='noVoice';guideLabels();return}
 const voices=synth.getVoices(),matches=voices.filter(v=>v.lang.toLowerCase().split(/[-_]/)[0]===l);
 if(!matches.length){speechStatus='noVoice';guideLabels();return}
@@ -44,7 +60,7 @@ const u=new SpeechSynthesisUtterance(guides[topic][ix(l)].join('. '));u.voice=ma
 u.onend=()=>{if(utterance!==u)return;utterance=null;speaking=false;speechStatus='done';guideLabels()};
 u.onerror=()=>{if(utterance!==u)return;utterance=null;speaking=false;speechStatus='error';guideLabels()};
 try{synth.speak(u)}catch{u.onerror()}};
-synth?.getVoices();
+synth?.getVoices();window.addEventListener('pagehide',()=>{if(utterance)synth?.cancel()});}
 const months={kk:['қаңтар','ақпан','наурыз','сәуір','мамыр','маусым','шілде','тамыз','қыркүйек','қазан','қараша','желтоқсан'],ru:['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'],en:['January','February','March','April','May','June','July','August','September','October','November','December']};
 const dayTitle=(d,l)=>l==='en'?months.en[d.getMonth()]+' '+d.getDate():d.getDate()+' '+months[l][d.getMonth()];
 const dateKey=d=>String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -54,7 +70,7 @@ const negative=/kill|dead|death|died|injur|shoot|attack|war\b|battle|bomb|terror
 function addCard(year,title,description,url,sourceLabel){const el=document.createElement('article');el.className='hx-card';const y=document.createElement('div');y.className='hx-year';y.textContent=year;const h=document.createElement('h3');h.textContent=title;el.append(y,h);if(description){const p=document.createElement('p');p.textContent=description;el.append(p)}const a=document.createElement('a');a.className='hx-source';a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=sourceLabel;el.append(a);$('hx-events').append(el)}
 async function feed(l,d,signal){const [m,day]=dateKey(d).split('-');const res=await fetch('https://'+l+'.wikipedia.org/api/rest_v1/feed/onthisday/events/'+m+'/'+day,{signal,credentials:'omit'});if(!res.ok)throw Error('feed');const j=await res.json();return (j.events||[]).filter(e=>Number.isInteger(e.year)&&positive.test(e.text)&&!negative.test(e.text)).map(e=>{const page=(e.pages||[]).find(p=>p.normalizedtitle&&positive.test(p.normalizedtitle+' '+(p.description||''))&&!negative.test(p.normalizedtitle+' '+(p.description||'')));return page?{year:e.year,title:page.normalizedtitle,url:wikiURL(l,page.normalizedtitle)}:null}).filter(Boolean)}
 async function updateDate(force=false){const d=new Date(),key=dateKey(d),l=lang(),c=C[l];if(!force&&key===lastDay&&l===lastLang)return;lastDay=key;lastLang=l;const id=++requestId;searchController?.abort();searchController=new AbortController();const controller=searchController;const timer=setTimeout(()=>controller.abort(),10000);
-$('hx-date').textContent=new Intl.DateTimeFormat(l,{day:'numeric',month:'long'}).format(d);$('hx-date').dateTime=d.getFullYear()+'-'+key;$('hx-day-link').href=wikiURL(l,dayTitle(d,l));$('hx-events').replaceChildren();$('hx-day-status').textContent=c.loading;
+$('hx-date').textContent=dayTitle(d,l);$('hx-date').dateTime=d.getFullYear()+'-'+key;$('hx-day-link').href=wikiURL(l,dayTitle(d,l));$('hx-events').replaceChildren();$('hx-day-status').textContent=c.loading;
 const local=facts[key]||[];local.forEach(row=>addCard(row[0],row[1][ix(l)],row[2][ix(l)],row[3],c.source));
 try{let entries=[],used=l;for(const candidate of (l==='kk'?['kk','ru','en']:l==='ru'?['ru','en']:['en'])){if(controller.signal.aborted)break;try{entries=await feed(candidate,d,controller.signal);if(entries.length){used=candidate;break}}catch{}}
 if(id!==requestId)return;let remoteCount=0;const seen=new Set(local.map(r=>r[0]));for(const e of entries){if(seen.has(e.year))continue;seen.add(e.year);addCard(e.year,e.title,'',e.url,c.source);remoteCount++;if($('hx-events').children.length>=4)break}
@@ -86,8 +102,8 @@ const gameFacts=[
  [2017,'Астанада EXPO көрмесінің өтуі','Проведение EXPO в Астане','EXPO exhibition in Astana']
 ];
 const game=document.createElement('section');game.id='history-game';game.className='section history-assistant';
-game.innerHTML='<h2 id="hx-game-title"></h2><p class="lead" id="hx-game-lead"></p><div class="rule"></div><div class="hx-game-panel"><div class="hx-game-top"><div><strong id="hx-game-score"></strong><span id="hx-game-errors"></span></div><button type="button" class="hx-control" id="hx-game-restart"></button></div><progress id="hx-game-progress" max="5" value="0"></progress><div class="hx-game-board"><div><h3 id="hx-game-events-label"></h3><div id="hx-game-events" class="hx-game-list"></div></div><div><h3 id="hx-game-years-label"></h3><div id="hx-game-years" class="hx-game-list"></div></div></div><div id="hx-game-feedback" class="hx-game-feedback" aria-live="polite" role="status"></div></div>';
-guide.after(game);
+game.innerHTML='<h1 id="hx-game-title"></h1><p class="lead" id="hx-game-lead"></p><div class="rule"></div><div class="hx-game-panel"><div class="hx-game-top"><div><strong id="hx-game-score"></strong><span id="hx-game-errors"></span></div><button type="button" class="hx-control" id="hx-game-restart"></button></div><progress id="hx-game-progress" max="5" value="0"></progress><div class="hx-game-board"><div><h3 id="hx-game-events-label"></h3><div id="hx-game-events" class="hx-game-list"></div></div><div><h3 id="hx-game-years-label"></h3><div id="hx-game-years" class="hx-game-list"></div></div></div><div id="hx-game-feedback" class="hx-game-feedback" aria-live="polite" role="status"></div></div>';
+if(page==='game')main.append(game);
 const shuffle=arr=>{const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 let gameEvents=[],gameYears=[],found=new Set(),selectedEvent=null,selectedYear=null,mistakes=0,feedback='start',previousRound='';
 function newGame(){
@@ -124,11 +140,18 @@ function renderGame(){
  }
  const result=$('hx-game-feedback');result.textContent=c[feedback];result.dataset.result=feedback;
 }
-$('hx-game-restart').onclick=newGame;
+if(page==='game')$('hx-game-restart').onclick=newGame;
 
-function render(){const c=C[lang()];for(const [id,key] of [['hx-today-title','today'],['hx-today-lead','todayLead'],['hx-guide-title','guide'],['hx-guide-lead','guideLead'],['hx-nav-day','today'],['hx-nav-guide','guide'],['hx-day-link','wiki'],['hx-refresh','refresh']])if($(id))$(id).textContent=c[key];renderGuide();renderGame();updateDate()}
-$('hx-refresh').onclick=()=>updateDate(true);
-document.addEventListener('history-language-change',()=>{stopVoice();render()});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateDate()});
-setInterval(()=>updateDate(),60000);newGame();render();
+function render(){
+ const c=C[lang()];
+ for(const [id,key] of [['hx-today-title','today'],['hx-today-lead','todayLead'],['hx-guide-title','guide'],['hx-guide-lead','guideLead'],['hx-day-link','wiki'],['hx-refresh','refresh']])if($(id))$(id).textContent=c[key];
+ if(page==='guide')renderGuide();else if(page==='game')renderGame();else if(page==='today')updateDate();
+}
+document.addEventListener('history-language-change',()=>{if(page==='guide')stopVoice();render()});
+if(page==='today'){
+ $('hx-refresh').onclick=()=>updateDate(true);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateDate()});
+ setInterval(()=>updateDate(),60000);
+}
+if(page==='game')newGame();render();
 })();
