@@ -1,0 +1,16 @@
+.wa-atlas{padding:clamp(14px,3vw,26px);border:1px solid #d7c2a2;border-radius:12px;background:#fffaf2;box-shadow:0 10px 28px #4b352011;color:#583d27}
+.wa-top{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.wa-top label{display:block;font-weight:700;font-size:12px;color:#76614c}.wa-top h3{font:700 clamp(32px,6vw,52px)/1.1 'Cormorant Garamond',Georgia,serif;margin:4px 0 8px;color:#765331}
+.wa-zoom{display:flex;gap:6px}.wa-zoom button,.wa-year{border:1px solid #c9af88;border-radius:6px;padding:9px 12px;background:#f8efdf;color:#62462f;font:800 13px Manrope,Arial,sans-serif;cursor:pointer}.wa-zoom button:disabled{opacity:.45;cursor:default}.wa-year[aria-pressed=true]{background:#62462f;color:#fff4df;border-color:#62462f}.wa-zoom button:not(:disabled):hover,.wa-year:not([aria-pressed=true]):hover{background:#e8d6b8}
+#wa-range{width:100%;accent-color:#947044;margin:13px 0;cursor:pointer}
+.wa-years{display:grid;grid-template-columns:repeat(auto-fit,minmax(67px,1fr));gap:6px;margin:0 0 16px}.wa-year{min-height:40px;padding:7px 5px}
+.wa-map-shell{position:relative;background:#e8dfcf;border:1px solid #d3c0a1;border-radius:7px;overflow:hidden}
+.wa-viewport{overflow:auto;max-height:min(70vh,700px);min-height:120px;text-align:center;overscroll-behavior:contain;scrollbar-color:#aa8c64 #e8dfcf}
+.wa-viewport img{display:block;width:100%;height:auto;max-width:none;user-select:none;margin:0 auto}
+.wa-viewport:focus-visible{outline:2px solid #986d3b;outline-offset:-3px}
+#wa-map-status{padding:14px; text-align:center;color:#70432c;margin:0}
+.wa-bottom{padding-top:12px}.wa-note,.wa-credit{font-size:12px;line-height:1.65;color:#77614b;margin:6px 0}.wa-credit a{color:#67482f;text-decoration:underline;overflow-wrap:anywhere}
+.wa-music{display:flex!important;gap:5px;align-items:center;flex-wrap:wrap;justify-content:center}.wa-music input{width:68px;accent-color:#927041;cursor:pointer}.wa-music button[aria-pressed=true]{background:#62462f!important;color:#fff8e9!important}.wa-music-status{max-width:180px;font-size:10px;color:#76543a}
+.wa-telegram{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;margin:9px 0 0 auto;background:#248bc5;color:#fff!important;box-shadow:0 5px 15px #39291e36;text-decoration:none;border:1px solid #fff7;transition:background .18s}.wa-telegram:hover{background:#1678ad}.wa-telegram svg{width:25px;height:25px;display:block}.history-assistant:has(.wa-telegram) .hai-panel{max-height:calc(100dvh - 170px);min-height:min(250px,calc(100dvh - 170px))}
+@media(max-width:650px){.wa-year{font-size:12px}.wa-years{grid-template-columns:repeat(5,minmax(0,1fr))}.wa-viewport{max-height:58vh}.wa-music input{width:58px}.wa-music-status{max-width:140px}.wa-telegram{width:40px;height:40px;margin-top:6px}.wa-telegram svg{width:22px;height:22px}}
+@media print{.wa-music,.wa-telegram{display:none!important}}
