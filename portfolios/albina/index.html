@@ -53,7 +53,22 @@ footer{padding:28px 0;color:var(--muted);font-size:12px;border-top:1px solid var
 .cv-actions .btn{text-align:center;white-space:normal;cursor:pointer}
 .cv-actions .btn:focus-visible{outline:2px solid #d6bf9d;outline-offset:3px}
 @media(max-width:760px){.cv-actions{width:100%}}
-</style></head>
+</style><style id="portfolio-back-style">
+.portfolio-back-row{padding:16px 0 0;display:flex;align-items:center}
+.portfolio-back-link{display:inline-flex;align-items:center;gap:9px;max-width:100%;min-height:44px;padding:9px 16px;border:1px solid #bca58c;border-radius:7px;background:var(--paper,#fffdf9);color:var(--ink,#342820);font:600 14px/1.4 Arial,sans-serif;text-decoration:none;transition:background .18s,color .18s,border-color .18s}
+.portfolio-back-link:hover{background:#62482f;border-color:#62482f;color:white}
+.portfolio-back-link:focus-visible{outline:3px solid #b48f58;outline-offset:3px}
+.portfolio-back-arrow{font-size:19px;line-height:1;flex:none}
+@media(max-width:760px){.portfolio-back-row{padding-top:14px}.portfolio-back-link{font-size:13px}}
+@media print{.portfolio-back-row{display:none!important}}
+</style><script id="portfolio-back-i18n">
+document.addEventListener('DOMContentLoaded',function(){
+  if(window.historyTranslations&&typeof window.historyTranslatePage==='function'){
+    window.historyTranslations['Тарих әлеміне қайту']=['Вернуться в «Мир истории»','Back to World of History'];
+    window.historyTranslatePage();
+  }
+});
+</script></head>
 <body>
 <header><div class="wrap nav">
 <a class="brand" href="#home">A<span>.</span> Қоныс</a>
@@ -61,6 +76,7 @@ footer{padding:28px 0;color:var(--muted);font-size:12px;border-top:1px solid var
 <button class="menu" onclick="document.getElementById('nav').classList.toggle('open')">Мәзір ☰</button>
 </div></header>
 <main>
+<div class="wrap portfolio-back-row"><a class="portfolio-back-link" href="../../index.html#authors"><span class="portfolio-back-arrow" aria-hidden="true">←</span><span>Тарих әлеміне қайту</span></a></div>
 <section class="hero" id="home"><div class="wrap hero-grid">
 <div><div class="eyebrow">Жеке портфолио · 2026</div><h1>Сәлем! Мен<br><em>Альбина</em><br>Қоныспын.</h1>
 <p class="lead">Нархоз университетінің «Менеджмент және басқару» мамандығының студентімін. Білімге, жаңа идеяларға және үздіксіз дамуға ұмтыламын.</p>
