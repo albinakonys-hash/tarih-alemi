@@ -1,0 +1,91 @@
+[
+  {
+    "year": 400,
+    "file": "atlas-maps/400.png",
+    "author": "Javierfv1212",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:World_in_400_CE.png"
+  },
+  {
+    "year": 700,
+    "file": "atlas-maps/700.png",
+    "author": "Javierfv1212",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:World_in_700_CE.png"
+  },
+  {
+    "year": 1200,
+    "file": "atlas-maps/1200.jpg",
+    "author": "World History Project/OER",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:World_map_1200.jpg"
+  },
+  {
+    "year": 1500,
+    "file": "atlas-maps/1500.png",
+    "author": "Babelia",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:World_map_1500.png"
+  },
+  {
+    "year": 1648,
+    "file": "atlas-maps/1648.png",
+    "author": "Babelia",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:World_map_1648.png"
+  },
+  {
+    "year": 1750,
+    "file": "atlas-maps/1750.png",
+    "author": "Babelia",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:World_map_1750.png"
+  },
+  {
+    "year": 1914,
+    "file": "atlas-maps/1914.jpg",
+    "author": "World History Project/OER",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:World_map_1914.jpg"
+  },
+  {
+    "year": 1954,
+    "file": "atlas-maps/1954.png",
+    "author": "Universalis",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:World_map_1954.png"
+  },
+  {
+    "year": 1990,
+    "file": "atlas-maps/1990.svg",
+    "author": "Colohisto",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:BlankMap-World_1990.svg"
+  },
+  {
+    "year": 2023,
+    "file": "atlas-maps/2023.jpg",
+    "author": "National Geospatial-Intelligence Agency",
+    "license": "Public domain (US)",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:World_map%2C_2023.jpg"
+  },
+  {
+    "year": 2026,
+    "type": "google",
+    "embed": "https://www.google.com/maps/embed?pb=!1m10!1m8!1m3!1d59244599.91184971!2d0!3d25!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2skz!4v1798014827335!5m2!1sen!2skz",
+    "source": "https://www.google.com/maps/@?api=1&map_action=map&center=25%2C0&zoom=3",
+    "author": "Google Maps",
+    "license": "Terms of Service",
+    "licenseUrl": "https://developers.google.com/maps/terms"
+  }
+]
