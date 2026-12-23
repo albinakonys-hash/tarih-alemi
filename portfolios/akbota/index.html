@@ -32,6 +32,11 @@ h2{font-size:clamp(32px,4vw,48px);font-weight:normal;line-height:1.15;margin:10p
 footer{padding:25px 0;color:var(--muted);font:11px Arial,sans-serif;letter-spacing:.08em}
 @media(max-width:760px){.navinner{align-items:flex-start;flex-direction:column}.links{gap:12px}.hero{grid-template-columns:1fr;padding:50px 0;gap:35px}.portrait{height:430px;max-height:none;max-width:420px;margin:auto;width:100%}.aboutgrid,.cards{grid-template-columns:1fr}section{padding:55px 0}}
 @media print{nav,.btn,footer{display:none}body{background:white}section{break-inside:avoid}}
+
+/* Match the photo to a clean rectangular portrait frame at any screen width. */
+.portrait{width:100%;max-width:440px;height:auto;max-height:none;aspect-ratio:4/5;justify-self:center;position:relative;border:1px solid #d9c9bc;border-radius:12px;background:var(--paper);box-shadow:0 12px 35px #34282014;overflow:hidden}
+.portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;transform:scale(1.018)}
+@media(max-width:760px){.portrait{width:100%;max-width:360px;height:auto;max-height:none;margin:auto}}
 </style>
 <link rel="stylesheet" href="../../features/site-tools.css"><script src="../../features/translations.js" defer></script><script src="../../features/site-tools.js" defer></script></head>
 <body>
