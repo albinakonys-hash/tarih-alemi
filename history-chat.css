@@ -1,0 +1,38 @@
+.history-assistant{position:fixed;right:24px;bottom:24px;z-index:10002;font:14px Manrope,Arial,sans-serif;color:#38291e;line-height:1.5}
+.history-assistant *{box-sizing:border-box}
+.history-assistant [hidden]{display:none!important}
+.hai-launch{display:flex;align-items:center;gap:10px;margin-left:auto;padding:13px 20px;border:1px solid #d0ab70;border-radius:16px;background:#60452f;color:#fff3dc;box-shadow:0 7px 25px #39291e50;font-weight:800;cursor:pointer}
+.hai-launch span:first-child{font-size:23px;color:#e4c28a;line-height:1}
+.hai-panel{width:min(390px,calc(100vw - 32px));height:min(570px,calc(100dvh - 108px));min-height:250px;display:flex;flex-direction:column;margin-bottom:12px;background:#fbf6ec;border:1px solid #d0ab70;border-radius:16px;overflow:hidden;box-shadow:0 14px 48px #39291e45}
+.hai-header{display:flex;align-items:center;gap:11px;padding:15px 16px;background:#60452f;color:#fff3dc}
+.hai-avatar{display:grid;place-items:center;width:40px;height:40px;background:#e1c18a;color:#60452f;border-radius:12px;font-size:23px;flex-shrink:0}
+.hai-title{flex:1;min-width:0}.hai-title strong{display:block;font-size:17px;line-height:1.2}.hai-title small{font-size:11px;color:#efdfc5}
+.hai-close,.hai-clear{background:transparent;color:#fff3dc;border:0;padding:6px 8px;font-size:21px;cursor:pointer}
+.hai-log{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:14px;background:#f5ecdc}
+.hai-message{max-width:94%;margin:0 0 11px;padding:11px 13px;background:#fffaf2;border:1px solid #ddc9aa;border-radius:12px 12px 12px 3px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
+.hai-message[data-role=user]{margin-left:auto;border-color:#73543a;background:#73543a;color:white;border-radius:12px 12px 3px 12px}
+.hai-suggestions{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.hai-suggestions button{padding:6px 9px;border:1px solid #c5a572;border-radius:9px;background:#fffaf1;color:#60452f;cursor:pointer;font-size:11px;text-align:left}
+.hai-status{padding:0 15px;font-size:11px;color:#81715f;min-height:17px;background:#f5ecdc}
+.hai-form{display:flex;gap:8px;align-items:flex-end;padding:11px;background:#fbf6ec;border-top:1px solid #ddc9aa}
+.hai-form textarea{flex:1;min-width:0;resize:none;border:1px solid #ddc9aa;border-radius:9px;padding:9px;color:#38291e;background:#fffaf1;font:inherit;font-size:13px;height:54px}
+.hai-send{border:1px solid #60452f;border-radius:9px;padding:10px 13px;background:#60452f;color:#fff3dc;font-weight:700;cursor:pointer;min-height:44px}
+.history-assistant button:disabled{opacity:.5;cursor:wait}
+.history-assistant button:focus-visible,.history-assistant textarea:focus-visible{outline:3px solid #b58a50;outline-offset:2px}
+.hai-note{padding:0 12px 11px;color:#81715f;font-size:10px;text-align:center;line-height:1.35}
+@media(max-width:500px){.history-assistant{right:12px;bottom:12px}.hai-panel{width:calc(100vw - 24px);height:min(570px,calc(100dvh - 90px))}.hai-launch{padding:11px 15px}}
+@media print{.history-assistant{display:none!important}}
+.hai-model{padding:10px 12px;background:#faf1e0;border-bottom:1px solid #ddc9aa;color:#60452f}
+.hai-model-line{display:flex;align-items:center;gap:9px;justify-content:space-between}
+.hai-model-line span{font-size:11px;line-height:1.45}
+.hai-load{flex-shrink:0;max-width:48%;padding:8px 10px;background:#60452f;border:1px solid #a98a60;border-radius:8px;font:700 11px Manrope,Arial,sans-serif;color:#fff3dc;cursor:pointer}
+.hai-model progress{height:7px;width:100%;margin:7px 0 0;accent-color:#916a40}
+.hai-model[data-mode=ready]{background:#e9eedf;color:#48613c}
+.hai-model[data-mode=failed]{background:#f2e2d9;color:#713d27}
+.hai-model[data-mode=loading]{background:#f0e2c7}
+@media(max-width:500px){.hai-model{padding:8px 10px}.hai-model-line{gap:6px}.hai-load{padding:7px 8px}}
+.hai-sources strong{display:block;margin-bottom:7px;font-size:12px;color:#48613c}
+.hai-source{display:flex;flex-direction:column;gap:4px;padding:7px 0;border-top:1px solid #e3d1b8}
+.hai-source a{color:#77542e;font-weight:700;text-decoration:underline;overflow-wrap:anywhere}
+.hai-source small{font-size:10px;color:#81715f;line-height:1.4}
+.hai-source div{font-size:12px;line-height:1.5}
