@@ -12,8 +12,8 @@ const facts={
 const main=document.querySelector('main'),header=document.querySelector('.history-tools'),nav=document.querySelector('#links');
 if(!main||!header||!nav)return;
 const page=document.body.dataset.historyPage||'home';
-const routes=[['today','hx-nav-day','history-today.html'],['game','hx-nav-game','history-game.html']];
-const names={kk:{home:'Басты бет',today:'Бүгін тарихта',game:'Тарихи ойын',site:'ТАРИХ ӘЛЕМІ',sub:'ИНТЕРАКТИВТІ ЭНЦИКЛОПЕДИЯ',language:'Тіл'},ru:{home:'Главная',today:'Сегодня в истории',game:'Историческая игра',site:'МИР ИСТОРИИ',sub:'ИНТЕРАКТИВНАЯ ЭНЦИКЛОПЕДИЯ',language:'Язык'},en:{home:'Home',today:'Today in history',game:'History match',site:'WORLD OF HISTORY',sub:'INTERACTIVE ENCYCLOPEDIA',language:'Language'}};
+const routes=[['today','hx-nav-day','history-today.html'],['game','hx-nav-game','history-game.html'],['achievements','hx-nav-achievements','history-achievements.html'],['atlas','hx-nav-atlas','history-atlas.html']];
+const names={kk:{achievements:'Жетістіктер',atlas:'Тарихи атлас',home:'Басты бет',today:'Бүгін тарихта',game:'Тарихи ойын',site:'ТАРИХ ӘЛЕМІ',sub:'ИНТЕРАКТИВТІ ЭНЦИКЛОПЕДИЯ',language:'Тіл'},ru:{achievements:'Достижения',atlas:'Исторический атлас',home:'Главная',today:'Сегодня в истории',game:'Историческая игра',site:'МИР ИСТОРИИ',sub:'ИНТЕРАКТИВНАЯ ЭНЦИКЛОПЕДИЯ',language:'Язык'},en:{achievements:'Achievements',atlas:'Historical atlas',home:'Home',today:'Today in history',game:'History match',site:'WORLD OF HISTORY',sub:'INTERACTIVE ENCYCLOPEDIA',language:'Language'}};
 const standalone=routes.some(r=>r[0]===page);
 if(standalone){
  let initial='kk';try{const saved=localStorage.getItem('tarih-language');if(C[saved])initial=saved}catch{}
