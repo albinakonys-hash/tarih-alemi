@@ -12,8 +12,8 @@ const facts={
 const main=document.querySelector('main'),header=document.querySelector('.history-tools'),nav=document.querySelector('#links');
 if(!main||!header||!nav)return;
 const page=document.body.dataset.historyPage||'home';
-const routes=[['today','hx-nav-day','history-today.html'],['game','hx-nav-game','history-game.html'],['achievements','hx-nav-achievements','history-achievements.html'],['atlas','hx-nav-atlas','history-atlas.html']];
-const names={kk:{achievements:'Жетістіктер',atlas:'Тарихи атлас',home:'Басты бет',today:'Бүгін тарихта',game:'Тарихи ойын',site:'ТАРИХ ӘЛЕМІ',sub:'ИНТЕРАКТИВТІ ЭНЦИКЛОПЕДИЯ',language:'Тіл'},ru:{achievements:'Достижения',atlas:'Исторический атлас',home:'Главная',today:'Сегодня в истории',game:'Историческая игра',site:'МИР ИСТОРИИ',sub:'ИНТЕРАКТИВНАЯ ЭНЦИКЛОПЕДИЯ',language:'Язык'},en:{achievements:'Achievements',atlas:'Historical atlas',home:'Home',today:'Today in history',game:'History match',site:'WORLD OF HISTORY',sub:'INTERACTIVE ENCYCLOPEDIA',language:'Language'}};
+const routes=[['today','hx-nav-day','history-today.html'],['game','hx-nav-game','history-game.html'],['achievements','hx-nav-achievements','history-achievements.html']];
+const names={kk:{achievements:'Жетістіктер',home:'Басты бет',today:'Бүгін тарихта',game:'Тарихи ойын',site:'ТАРИХ ӘЛЕМІ',sub:'ИНТЕРАКТИВТІ ЭНЦИКЛОПЕДИЯ',language:'Тіл'},ru:{achievements:'Достижения',home:'Главная',today:'Сегодня в истории',game:'Историческая игра',site:'МИР ИСТОРИИ',sub:'ИНТЕРАКТИВНАЯ ЭНЦИКЛОПЕДИЯ',language:'Язык'},en:{achievements:'Achievements',home:'Home',today:'Today in history',game:'History match',site:'WORLD OF HISTORY',sub:'INTERACTIVE ENCYCLOPEDIA',language:'Language'}};
 const standalone=routes.some(r=>r[0]===page);
 if(standalone){
  let initial='kk';try{const saved=localStorage.getItem('tarih-language');if(C[saved])initial=saved}catch{}
@@ -86,7 +86,8 @@ for(const [key,id,target] of routes){
 const navCopy={kk:['Оқиғалар','Тұлғалар','Хронология','Карта','Галерея','Викторина','Бейнеролик','Авторлар','Кері байланыс'],ru:['События','Личности','Хронология','Карта','Галерея','Викторина','Видеоролик','Авторы','Обратная связь'],en:['Events','Figures','Timeline','Map','Gallery','Quiz','Video','Authors','Feedback']};
 function navLabels(){const l=lang(),n=names[l];for(const [key,id] of routes)$(id).textContent=n[key];
  if(standalone){
- for(const [id,key] of [['hx-home','home'],['hx-back','home'],['hx-brand','site'],['hx-sub','sub']])if($(id))$(id).textContent=n[key];
+ for(const [id,key] of [['hx-home','home'],['hx-brand','site'],['hx-sub','sub']])if($(id))$(id).textContent=n[key];
+ if($('hx-back'))$('hx-back').textContent=page==='achievements'?({kk:'Артқа қайту',ru:'Вернуться назад',en:'Go back'})[l]:n.home;
  nav.querySelectorAll('[data-nav-index]').forEach(a=>a.textContent=navCopy[l][Number(a.dataset.navIndex)]);
  header.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===l)));
  document.title=n[page]+' — '+n.site;
