@@ -1,0 +1,401 @@
+<!doctype html><html lang="kk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Тарих әлемі — интерактивті энциклопедия</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--p:#f2e8d6;--paper:#fbf6ec;--ink:#38291e;--brown:#684a32;--gold:#b58a50;--muted:#81715f;--line:#ddc9aa;--green:#596b4e}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--p);color:var(--ink);font:14px Manrope,Arial;line-height:1.65}a{color:inherit;text-decoration:none}button,input,select{font:inherit}.top{height:5px;background:linear-gradient(90deg,#67462e,#d2b17b,#67462e)}header{position:sticky;top:0;z-index:9;background:#fbf6ecee;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}nav{max-width:1200px;margin:auto;padding:13px 22px;display:flex;justify-content:space-between;align-items:center;gap:20px}.brand{font:700 24px 'Cormorant Garamond';letter-spacing:1.5px}.brand small{display:block;font:800 9px Manrope;letter-spacing:2px;color:var(--muted)}.links{display:flex;gap:16px;flex-wrap:wrap}.links a{font-size:10px;font-weight:800;color:#6e5945}.links a:hover{color:var(--gold)}.menu{display:none}.hero{min-height:570px;color:#f8edda;background:linear-gradient(90deg,#2c2119ed,#39291ec9 55%,#39291e66),url('https://images.unsplash.com/photo-1461360370896-922624d12aa1?auto=format&fit=crop&w=1800&q=85') center/cover;display:flex;align-items:center;position:relative}.hero:after{content:'✦';position:absolute;right:12%;top:15%;font-size:180px;color:#d8b87922}.hero>div{max-width:1200px;margin:auto;padding:80px 35px;position:relative;z-index:1;width:100%}.eyebrow{color:#b68b50;font-size:10px;letter-spacing:3px;text-transform:uppercase;font-weight:800}.hero h1{font:600 clamp(52px,8vw,88px)/.95 'Cormorant Garamond';margin:22px 0}.hero p{max-width:610px;color:#e6d9c5}.btn{display:inline-block;border:1px solid var(--gold);background:var(--brown);color:#fff4e4;padding:11px 17px;border-radius:3px;font-size:11px;font-weight:800;margin:7px 7px 0 0;cursor:pointer}.btn.gold{background:#d6b77e;color:#33271e}.stats{display:flex;gap:35px;margin-top:45px}.stats b{display:block;color:#e1c18a;font:700 25px 'Cormorant Garamond'}.stats span{font-size:9px;letter-spacing:1px}main{max-width:1200px;margin:auto;padding:0 22px}.section{padding:68px 0;scroll-margin-top:80px}.section h2{font:700 clamp(34px,4vw,48px) 'Cormorant Garamond';margin:7px 0;color:#33241a}.lead{color:var(--muted);font-size:12px;max-width:700px}.rule{width:90px;height:1px;background:var(--gold);margin:15px 0 25px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card,.panel{background:var(--paper);border:1px solid var(--line);box-shadow:0 12px 35px #4c382014}.card{overflow:hidden}.pic{height:145px;background:linear-gradient(130deg,#4a3424,#b18b5b);display:grid;place-items:center;color:#f3dfb9;font:50px Georgia}.card img{width:100%;height:100%;object-fit:cover}.body{padding:17px}.tag{color:var(--green);font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:1px}.card h3,.panel h3{font:700 24px 'Cormorant Garamond';margin:8px 0}.card p,.panel p{font-size:11px;color:var(--muted)}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.field{background:#fffaf1;border:1px solid var(--line);padding:10px;border-radius:3px;color:var(--ink);font-size:11px}.grow{flex:1;min-width:210px}.tablewrap{overflow:auto;background:var(--paper);border:1px solid var(--line)}table{border-collapse:collapse;width:100%;min-width:600px}th,td{padding:13px;border-bottom:1px solid #e8dcc9;text-align:left;font-size:11px}th{background:#60452f;color:#fff1dc;text-transform:uppercase;font-size:9px;letter-spacing:1px}.year{font:700 18px 'Cormorant Garamond';color:#986e3f}.timeline{padding:10px 20px;border-left:1px solid var(--gold);margin-left:14px}.time{padding:0 0 20px 12px;position:relative}.time:before{content:'';position:absolute;left:-25px;top:8px;width:8px;height:8px;background:var(--gold);border-radius:50%}.time b{font:700 20px 'Cormorant Garamond';color:#8a623a}.people{display:grid;grid-template-columns:1fr 1fr;gap:16px}.person{display:flex;gap:17px;align-items:center;padding:22px;background:var(--paper);border:1px solid var(--line)}.avatar{width:78px;height:90px;flex-shrink:0;display:grid;place-items:center;background:linear-gradient(140deg,#64472e,#c4a16c);color:white;font:30px 'Cormorant Garamond'}.person h3{font:700 25px 'Cormorant Garamond';margin:0}.person p{font-size:11px;color:var(--muted)}.split{display:grid;grid-template-columns:1fr 1fr;gap:17px}.panel{padding:22px}.map{width:100%;height:340px;border:0}.ai{background:#4a3525;color:#fff0da;border:1px solid #a98a60;padding:22px}.ai h3{color:#e3c58f}.chat{display:flex;flex-direction:column;min-height:420px;background:var(--paper);border:1px solid var(--line)}.chathead{background:#60452f;color:white;padding:13px}.log{padding:13px;overflow:auto;flex:1;height:280px;background:#f8f0e3}.bubble{padding:9px 11px;margin:7px 0;max-width:90%;font-size:11px;white-space:pre-wrap;background:#e9dfcf;border-radius:4px}.bubble.user{margin-left:auto;background:#73543a;color:white}.chatform{display:flex;padding:9px;gap:7px}.chatform input{flex:1;min-width:0}.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.gallery img{width:100%;height:190px;object-fit:cover}.media{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.media .panel{padding:16px}audio{width:100%}.answer.good{background:#e2eadb}.answer.bad{background:#f2ded5}.formframe{width:100%;height:480px;border:1px solid var(--line)}footer{background:#302319;color:#f6ead6;padding:35px 22px}.foot{max-width:1200px;margin:auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:20px}.foot p,.foot a{font-size:10px;color:#cbbb9f}.note{font-size:10px;color:var(--muted);background:#eee3d0;padding:12px;margin-top:12px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#302319;color:white;padding:10px;display:none;z-index:20}
+@media(max-width:900px){.links{display:none;position:absolute;top:65px;left:0;right:0;background:#fbf6ec;padding:20px;flex-direction:column}.links.open{display:flex}.menu{display:block;background:none;border:1px solid var(--line);padding:8px}.grid,.gallery,.media{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr}}
+@media(max-width:600px){.hero>div{padding:65px 28px}.grid,.gallery,.media,.people,.foot{grid-template-columns:1fr}.stats{gap:18px}.person{align-items:flex-start}}
+.author-link{color:var(--brown);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px;transition:color .2s}.author-link:hover{color:var(--gold)}footer a{color:#e4c58f;text-decoration:underline;text-underline-offset:3px}footer a:hover{color:#fff}\n
+.history-gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;margin:18px 0 30px}
+.history-gallery-card{margin:0;overflow:hidden;border:1px solid rgba(185,145,91,.35);border-radius:12px;background:rgba(255,248,235,.045);box-shadow:0 8px 22px rgba(0,0,0,.12)}
+.history-gallery-card a{display:block;overflow:hidden;aspect-ratio:4/3;background:#211912}
+.history-gallery-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
+.history-gallery-card a:hover img{transform:scale(1.045)}
+.history-gallery-card figcaption{padding:11px 13px;color:#ead8b8;font-size:14px;line-height:1.4}
+.gallery-subtitle{margin:28px 0 10px;color:#e5c18b;font-family:Georgia,serif}
+
+/* Compact text-only historical gallery */
+.gallery-name-list {
+  list-style: none;
+  margin: 14px 0 28px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 28px;
+}
+.gallery-name-list li { margin: 0; padding: 0; }
+.gallery-name-list a {
+  display: block;
+  padding: 10px 0;
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(120, 88, 55, .22);
+  transition: color .2s ease, padding-left .2s ease;
+}
+.gallery-name-list a:hover {
+  color: #9a6b3d;
+  padding-left: 6px;
+}
+.gallery-category h3 { margin: 24px 0 4px; }
+@media (max-width: 640px) {
+  .gallery-name-list { grid-template-columns: 1fr; gap: 2px; }
+}
+
+
+/* Compact text-only historical gallery */
+.gallery-name-list {
+  list-style: none;
+  margin: 12px 0 26px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 30px;
+}
+.gallery-name-list li { margin: 0; padding: 0; }
+.gallery-name-list a {
+  display: block;
+  padding: 10px 0;
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(120, 88, 55, .22);
+  transition: color .2s ease, padding-left .2s ease;
+}
+.gallery-name-list a:hover { color: #9a6b3d; padding-left: 6px; }
+@media (max-width: 640px) {
+  .gallery-name-list { grid-template-columns: 1fr; gap: 2px; }
+}
+
+
+.author-card{display:block;transition:transform .2s,box-shadow .2s}.author-card:hover{transform:translateY(-4px);box-shadow:0 12px 28px #38291e18}.author-link{display:inline-block;margin-top:10px;color:var(--brown);font-weight:800;font-size:12px}@media(max-width:640px){}
+
+
+
+
+
+
+
+
+
+
+
+@media(max-width:640px){}
+
+
+
+
+
+.result-item p{margin:6px 0}
+.result-item span{font-weight:900}
+
+
+.wiki-person-link{color:inherit;text-decoration:none;border-bottom:1px dotted transparent;transition:color .2s,border-color .2s}.wiki-person-link:hover,.wiki-person-link:focus-visible{color:var(--gold);border-color:var(--gold);outline-offset:3px}.wiki-person-link:focus-visible{outline:2px solid var(--gold)}</style><style>
+.history-tools{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:13px;flex-wrap:wrap;padding:9px 16px;background:#f8ecd8;color:#503b29;border-bottom:1px solid #d8bd94;font:600 12px/1.3 system-ui,sans-serif;box-shadow:0 3px 12px #3c2a1810;letter-spacing:0}
+.history-tool-group{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.history-tool-label{font-size:11px;font-weight:700;margin-right:5px;color:#775b3f}
+.history-tools button{display:inline-flex;align-items:center;justify-content:center;gap:4px;border:1px solid #cfb48a;background:#fff8eb;color:#503b29;font:inherit;letter-spacing:0;line-height:1.3;border-radius:6px;padding:6px 9px;margin:0;cursor:pointer;min-height:32px;box-shadow:none;text-transform:none;transition:background .2s,border-color .2s}
+.history-tools button:hover{background:#f1dfbf;border-color:#a77b45}
+.history-tools button[aria-pressed="true"]{background:#715034;color:#fff8e8;border-color:#715034}
+.history-tools button:focus-visible{outline:3px solid #b58a50;outline-offset:2px}
+.history-particles{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999;overflow:hidden}
+.history-particle{position:absolute;top:-12vh;left:var(--x);color:var(--tone);font:var(--size)/1 Georgia,serif;text-shadow:0 0 5px #4d3a2355;opacity:0;animation:history-fall var(--duration) linear var(--delay) infinite;will-change:transform}
+.history-particles[data-mode="stars"] .history-particle{top:var(--y);animation:history-twinkle var(--duration) ease-in-out var(--delay) infinite;text-shadow:0 0 7px #d8b060}
+@keyframes history-fall{0%{transform:translate3d(0,-4vh,0) rotate(0);opacity:0}8%{opacity:.85}90%{opacity:.8}100%{transform:translate3d(var(--drift),120vh,0) rotate(260deg);opacity:0}}
+@keyframes history-twinkle{0%,100%{opacity:0;transform:scale(.5)}50%{opacity:.9;transform:scale(1.2)}}
+.history-tools-static{position:relative}
+@media(max-width:900px){header:has(.history-tools) #links{top:100%;} }
+@media(max-width:650px){.history-tools{gap:6px;padding:7px 5px}.history-tool-group{gap:3px;justify-content:center}.history-tool-label{font-size:10px;margin-right:2px}.history-tools button{padding:5px 6px;font-size:11px;min-height:30px}.section{scroll-margin-top:150px}}
+@media(prefers-reduced-motion:reduce){.history-particles{display:none}.history-tools button{transition:none}}
+@media print{.history-tools,.history-particles,.history-assistant{display:none!important}}
+@media(min-width:901px){.section{scroll-margin-top:124px}}
+
+</style><style id="quiz-style">
+#quiz .quiz-shell{border:1px solid var(--line);background:var(--paper);border-radius:12px;overflow:hidden;box-shadow:0 12px 35px #4c382014;max-width:860px;margin:auto}
+.quiz-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 26px;background:var(--brown);color:#fff5e6;font-weight:800}
+.quiz-progress{height:5px;background:#e1d1b5}.quiz-progress-bar{height:100%;background:#b58a50;width:20%;transition:width .3s ease}
+.quiz-content{padding:28px;min-height:350px}.quiz-content h3{font:700 clamp(25px,4vw,36px)/1.2 'Cormorant Garamond',Georgia,serif;margin:0 0 20px;color:var(--ink)}
+.quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.quiz-option{display:flex;align-items:center;text-align:left;gap:12px;border:1px solid var(--line);border-radius:6px;background:#fffaf1;color:var(--ink);padding:13px 15px;font:700 14px Manrope,Arial;cursor:pointer;min-height:56px;transition:background .15s,border-color .15s}
+.quiz-option:hover:not(:disabled){background:#f3e6d0;border-color:var(--gold)}
+.quiz-option:focus-visible,.quiz-next:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.quiz-letter{display:grid;place-items:center;border:1px solid #d9c4a0;border-radius:50%;width:29px;height:29px;flex:none;color:var(--brown);font-size:12px}
+.quiz-option:disabled{cursor:default;opacity:1}.quiz-option.correct{border-color:#75906c;background:#e2ebd9;color:#31492c}.quiz-option.incorrect{border-color:#ba7667;background:#f6dfd7;color:#843b31}
+.quiz-feedback{min-height:56px;margin-top:18px;line-height:1.65;color:var(--muted);font-weight:600}
+.quiz-footer{display:flex;justify-content:flex-end;align-items:center;gap:12px}
+.quiz-next{border:1px solid var(--gold);background:var(--brown);color:#fff4e4;border-radius:5px;padding:12px 20px;font-weight:800;cursor:pointer}.quiz-next:disabled{opacity:.45;cursor:not-allowed}
+.quiz-result{text-align:center;padding:18px 0}.quiz-result-score{font:700 68px/1 'Cormorant Garamond',Georgia,serif;color:var(--brown);margin:10px 0}
+.quiz-result .quiz-next{margin-top:15px}.quiz-content [hidden]{display:none!important}
+@media(max-width:640px){.quiz-options{grid-template-columns:1fr}.quiz-content{padding:20px 16px}.quiz-top{padding:12px 16px}.quiz-footer .quiz-next{width:100%}}
+@media(prefers-reduced-motion:reduce){.quiz-progress-bar,.quiz-option{transition:none}}
+</style><link rel="stylesheet" href="features/history-chat.css"></head><body><div class="top"></div>
+<header><nav><a class="brand" href="#home">ТАРИХ ӘЛЕМІ<small>ИНТЕРАКТИВТІ ЭНЦИКЛОПЕДИЯ</small></a><button class="menu" id="menu">☰</button><div class="links" id="links"><a href="#events">Оқиғалар</a><a href="#people">Тұлғалар</a><a href="#timeline">Хронология</a><a href="#map">Карта</a><a href="#gallery">Галерея</a><a href="#quiz">Викторина</a><a href="#media">Бейнеролик</a><a href="#authors">Авторлар</a><a href="feedback/index.html">Кері байланыс</a></div></nav><div class="history-tools" aria-label="Сайт баптаулары"><div class="history-tool-group"><span class="history-tool-label" data-label="language">Тіл</span><button type="button" data-lang="kk" lang="kk" aria-pressed="true">ҚАЗ</button><button type="button" data-lang="ru" lang="ru" aria-pressed="false">РУС</button><button type="button" data-lang="en" lang="en" aria-pressed="false">ENG</button></div><div class="history-tool-group"><span class="history-tool-label" data-label="effects">Эффектілер</span><button type="button" data-effect="off" aria-pressed="true">◌ Өшіру</button><button type="button" data-effect="snow" aria-pressed="false">❄ Қар</button><button type="button" data-effect="leaves" aria-pressed="false">🍂 Жапырақ</button><button type="button" data-effect="sparkles" aria-pressed="false">✦ Ұшқын</button><button type="button" data-effect="stars" aria-pressed="false">★ Жұлдыз</button></div></div></header>
+<section class="hero" id="home"><div><div class="eyebrow">Қазақстан және әлем тарихы · Цифрлық мұра</div><h1>Өткеннің ізі —<br>ұрпаққа аманат</h1><p>Тарихи оқиғаларды зерттеңіз, ұлы тұлғалармен танысыңыз және жасанды интеллект көмегімен өткен дәуірлерге саяхат жасаңыз.</p><a class="btn gold" href="#events">Энциклопедияны ашу ↗</a><div class="stats"><div><b>552–1991</b><span>ТАРИХИ КЕЗЕҢДЕР</span></div><div><b>AI</b><span>ЗИЯТКЕР КӨМЕКШІЛЕР</span></div><div><b>2</b><span>ЖОБА АВТОРЫ</span></div></div></div></section>
+<main>
+<section class="section" id="events"><div class="eyebrow">Уақыт қойнауынан</div><h2>Тарихи оқиғалар</h2><p class="lead">Оқиғаларды іздеңіз, аймақ бойынша сүзгіден өткізіңіз және жыл ретімен сұрыптаңыз.</p><div class="rule"></div><div class="toolbar"><input class="field grow" id="search" placeholder="Оқиға немесе жыл бойынша іздеу..."><select class="field" id="region"><option value="all">Барлық аймақ</option><option value="Қазақстан">Қазақстан</option><option value="Әлем">Әлем</option></select><select class="field" id="sort"><option value="asc">Ескі → жаңа</option><option value="desc">Жаңа → ескі</option></select></div><div class="tablewrap"><table><thead><tr><th>Жыл</th><th>Тарихи оқиға</th><th>Аймақ</th><th>Маңызы</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<section class="section" id="people"><div class="eyebrow">Тарихты жасағандар</div><h2>Тарихи тұлғалар</h2><div class="rule"></div><div class="grid">
+<div class="card"><div class="pic">✧</div><div class="body"><span class="tag">Ойшыл · Ғалым</span><h3><a class="wiki-person-link" href="https://kk.wikipedia.org/wiki/%D3%98%D0%BB-%D0%A4%D0%B0%D1%80%D0%B0%D0%B1%D0%B8" target="_blank" rel="noopener noreferrer" title="Әбу Насыр әл-Фараби — Уикипедиядағы өмірбаяны">Әбу Насыр әл-Фараби</a></h3><p>Шамамен 870–950 жылдары өмір сүрген ұлы ойшыл, философ және ғалым.</p></div></div>
+<div class="card"><div class="pic">♛</div><div class="body"><span class="tag">Қазақ хандығы</span><h3><a class="wiki-person-link" href="https://kk.wikipedia.org/wiki/%D0%90%D0%B1%D1%8B%D0%BB%D0%B0%D0%B9_%D1%85%D0%B0%D0%BD" target="_blank" rel="noopener noreferrer" title="Абылай хан — Уикипедиядағы өмірбаяны">Абылай хан</a></h3><p>1711–1781 жылдары өмір сүрген қазақ ханы, ел бірлігін нығайтуға үлес қосқан тұлға.</p></div></div>
+<div class="card"><div class="pic">✒</div><div class="body"><span class="tag">Алаш қозғалысы</span><h3><a class="wiki-person-link" href="https://kk.wikipedia.org/wiki/%D3%98%D0%BB%D0%B8%D1%85%D0%B0%D0%BD_%D0%9D%D2%B1%D1%80%D0%BC%D2%B1%D1%85%D0%B0%D0%BC%D0%B5%D0%B4%D2%B1%D0%BB%D1%8B_%D0%91%D3%A9%D0%BA%D0%B5%D0%B9%D1%85%D0%B0%D0%BD" target="_blank" rel="noopener noreferrer" title="Әлихан Бөкейхан — Уикипедиядағы өмірбаяны">Әлихан Бөкейхан</a></h3><p>1866–1937 жылдары өмір сүрген қоғам және мемлекет қайраткері.</p></div></div>
+<div class="card"><div class="pic">❖</div><div class="body"><span class="tag">Ағартушы</span><h3><a class="wiki-person-link" href="https://kk.wikipedia.org/wiki/%D0%90%D1%85%D0%BC%D0%B5%D1%82_%D0%91%D0%B0%D0%B9%D1%82%D2%B1%D1%80%D1%81%D1%8B%D0%BD%D2%B1%D0%BB%D1%8B" target="_blank" rel="noopener noreferrer" title="Ахмет Байтұрсынұлы — Уикипедиядағы өмірбаяны">Ахмет Байтұрсынұлы</a></h3><p>1872–1937 жылдары өмір сүрген ағартушы, ғалым және қоғам қайраткері.</p></div></div>
+<div class="card"><div class="pic">⚔</div><div class="body"><span class="tag">Ежелгі дәуір</span><h3><a class="wiki-person-link" href="https://kk.wikipedia.org/wiki/%D0%A2%D0%BE%D0%BC%D0%B8%D1%80%D0%B8%D1%81" target="_blank" rel="noopener noreferrer" title="Томирис — Уикипедиядағы өмірбаяны">Томирис</a></h3><p>Көне деректерде массагеттердің патшайымы ретінде сипатталған тарихи тұлға.</p></div></div>
+<div class="card"><div class="pic">⌘</div><div class="body"><span class="tag">Ғылым</span><h3><a class="wiki-person-link" href="https://kk.wikipedia.org/wiki/%D2%9A%D0%B0%D0%BD%D1%8B%D1%88_%D0%A1%D3%99%D1%82%D0%B1%D0%B0%D0%B5%D0%B2" target="_blank" rel="noopener noreferrer" title="Қаныш Сәтбаев — Уикипедиядағы өмірбаяны">Қаныш Сәтбаев</a></h3><p>1899–1964 жылдары өмір сүрген көрнекті геолог, академик.</p></div></div>
+</div></section>
+<section class="section" id="timeline"><div class="eyebrow">Ғасырлар шежіресі</div><h2>Тарихи уақыт сызығы</h2><div class="rule"></div><div class="panel"><div class="timeline" id="timeline-list"></div></div></section>
+<section class="section" id="map"><div class="eyebrow">Тарихи география</div><h2>Интерактивті карта</h2><p class="lead">Қазақстанның тарихи кеңістігін географиялық карта арқылы зерттеңіз.</p><div class="rule"></div><div class="panel" style="padding:0;overflow:hidden"><iframe class="map" title="Қазақстан картасы" src="https://www.openstreetmap.org/export/embed.html?bbox=46%2C40.5%2C88.5%2C55.5&layer=mapnik" loading="lazy"></iframe><p style="padding:0 15px">OpenStreetMap. Қазіргі карта тарихи шекараларды көрсетпейді.</p></div><div class="grid" style="margin-top:15px"><div class="card"><div class="body"><span class="tag">Оңтүстік Қазақстан</span><h3>Отырар</h3><p>Ортағасырлық сауда және мәдениет орталығы.</p></div></div><div class="card"><div class="body"><span class="tag">Түркістан</span><h3>Ясы қаласы</h3><p>Қазақ хандығы тарихындағы маңызды рухани орталық.</p></div></div><div class="card"><div class="body"><span class="tag">Жетісу</span><h3>Тарихи Жетісу</h3><p>Көне түркі және ортағасырлық мемлекеттер тарихымен байланысты өңір.</p></div></div></div></section>
+
+<section class="section" id="gallery">
+<div class="eyebrow">Цифрлық реконструкция</div>
+<h2>AI тарихи галерея</h2>
+<p class="lead">Суреттің атауын басыңыз — сурет толық өлшемде жаңа терезеде ашылады.</p>
+<div class="rule"></div>
+<h3 class="gallery-subtitle">Әлем тарихы</h3><ul class="gallery-name-list">
+<li><a href="images/ai-historical-gallery/01-Stounhendzh.jpg" target="_blank" rel="noopener">Stounhendzh</a></li>
+<li><a href="images/ai-historical-gallery/02-Kheops-piramidasy.jpg" target="_blank" rel="noopener">Kheops piramidasy</a></li>
+<li><a href="images/ai-historical-gallery/03-Afina-Akropoli.jpg" target="_blank" rel="noopener">Afina Akropoli</a></li>
+<li><a href="images/ai-historical-gallery/04-Terrakota-askeri.jpg" target="_blank" rel="noopener">Terrakota askeri</a></li>
+<li><a href="images/ai-historical-gallery/05-Rim-forumy.jpg" target="_blank" rel="noopener">Rim forumy</a></li>
+<li><a href="images/ai-historical-gallery/06-Koshpendiler.jpg" target="_blank" rel="noopener">Koshpendiler</a></li>
+<li><a href="images/ai-historical-gallery/07-Bagdat-galymdary.jpg" target="_blank" rel="noopener">Bagdat galymdary</a></li>
+<li><a href="images/ai-historical-gallery/08-Zhibek-zholy-Otyrar.jpg" target="_blank" rel="noopener">Zhibek zholy Otyrar</a></li>
+<li><a href="images/ai-historical-gallery/09-Gotikalyk-sobor.jpg" target="_blank" rel="noopener">Gotikalyk sobor</a></li>
+<li><a href="images/ai-historical-gallery/10-Kolumb-kemeleri.jpg" target="_blank" rel="noopener">Kolumb kemeleri</a></li>
+<li><a href="images/ai-historical-gallery/11-Algashky-temirzhol.jpg" target="_blank" rel="noopener">Algashky temirzhol</a></li>
+<li><a href="images/ai-historical-gallery/12-Baikonyr-1961.jpg" target="_blank" rel="noopener">Baikonyr 1961</a></li>
+</ul>
+<h3 class="gallery-subtitle">Қазақстан тарихы</h3><ul class="gallery-name-list">
+<li><a href="images/ai-historical-gallery/01-Tamgaly-petroglifteri.jpg" target="_blank" rel="noopener">Tamgaly petroglifteri</a></li>
+<li><a href="images/ai-historical-gallery/02-Botai-madenieti.jpg" target="_blank" rel="noopener">Botai madenieti</a></li>
+<li><a href="images/ai-historical-gallery/03-Altyn-adam.jpg" target="_blank" rel="noopener">Altyn adam</a></li>
+<li><a href="images/ai-historical-gallery/04-Turki-balbaldary.jpg" target="_blank" rel="noopener">Turki balbaldary</a></li>
+<li><a href="images/ai-historical-gallery/05-Yasaui-kesenesi.jpg" target="_blank" rel="noopener">Yasaui kesenesi</a></li>
+<li><a href="images/ai-historical-gallery/06-Qazaq-khandygy.jpg" target="_blank" rel="noopener">Qazaq khandygy</a></li>
+<li><a href="images/ai-historical-gallery/07-Anyrakai-shaiqasy.jpg" target="_blank" rel="noopener">Anyrakai shaiqasy</a></li>
+<li><a href="images/ai-historical-gallery/08-Tauelsiz-Qazaqstan.jpg" target="_blank" rel="noopener">Tauelsiz Qazaqstan</a></li>
+</ul>
+<p class="note">Ескерту: AI арқылы жасалған реконструкциялар тарихи кезеңдерді көрнекі түрде таныстыруға арналған.</p></section>
+<section class="section" id="media">
+<div class="eyebrow">Тарих әлемі · Бейнеролик</div>
+<h2>Тарих әлемі туралы видео</h2>
+<p class="lead">Жобаның бейнеролигін тамашалаңыз.</p>
+<div class="rule"></div>
+<div class="panel" style="padding:12px">
+<video controls playsinline preload="metadata" style="display:block;width:100%;max-height:680px;background:#17120e;border-radius:8px">
+<source src="videos/tarih-alemi-diktormen.mp4" type="video/mp4">
+Браузеріңіз видео форматын қолдамайды.
+</video>
+</div>
+</section>
+
+
+<section class="section" id="quiz">
+  <div class="eyebrow">Біліміңізді тексеріңіз</div>
+  <h2>Әлем тарихы викторинасы</h2>
+  <p class="lead">5 сұраққа жауап беріп, әлем тарихын қаншалықты жақсы білетініңізді анықтаңыз.</p>
+  <div class="rule"></div>
+  <div class="quiz-shell">
+    <div class="quiz-top"><span id="quiz-counter">1 / 5 сұрақ</span><span id="quiz-score">0 ұпай</span></div>
+    <div class="quiz-progress" role="progressbar" aria-label="Викторина барысы" aria-valuemin="0" aria-valuemax="5" aria-valuenow="1"><div class="quiz-progress-bar" id="quiz-progress"></div></div>
+    <div class="quiz-content">
+      <div id="quiz-question-panel">
+        <h3 id="quiz-question" tabindex="-1">Ежелгі Гиза пирамидалары қай елде орналасқан?</h3>
+        <div class="quiz-options" id="quiz-options"></div>
+        <div class="quiz-feedback" id="quiz-feedback" role="status" aria-live="polite">Бір дұрыс жауапты таңдаңыз.</div>
+        <div class="quiz-footer"><button class="quiz-next" id="quiz-next" type="button" disabled>Келесі сұрақ →</button></div>
+      </div>
+      <div class="quiz-result" id="quiz-result" hidden>
+        <div class="eyebrow">Викторина аяқталды</div>
+        <div class="quiz-result-score" id="quiz-final-score" tabindex="-1">0 / 5</div>
+        <h3 id="quiz-result-title">Нәтижеңіз</h3>
+        <p id="quiz-result-detail"></p>
+        <button class="quiz-next" id="quiz-restart" type="button">↻ Қайта бастау</button>
+      </div>
+    </div>
+  </div>
+</section><section class="section" id="authors"><div class="eyebrow">Жоба жасаушылары</div><h2>Авторлар</h2><p class="lead">«Тарих әлемі» жобасын әзірлеген авторлармен танысыңыз.</p><div class="rule"></div><div class="grid author-grid">
+<a class="card author-card" href="portfolios/albina/index.html"><div class="body"><span class="tag">Дизайн және AI мультимедиа</span><h3>Қоныс Альбина</h3><p>Жеке портфолиосын көру және автор туралы толық ақпарат алу.</p><span class="author-link">Портфолионы ашу ↗</span></div></a>
+<a class="card author-card" href="portfolios/akbota/index.html"><div class="body"><span class="tag">Бағдарламалау және боттар</span><h3>Іңкәрбек Ақбота</h3><p>Жеке портфолиосын көру және автор туралы толық ақпарат алу.</p><span class="author-link">Портфолионы ашу ↗</span></div></a>
+</div></section>
+
+</main><footer><div class="foot"><div><h3 style="font:700 28px 'Cormorant Garamond'">ТАРИХ ӘЛЕМІ</h3><p>Өткенді тану — болашақты түсінудің бастауы.</p><p>Қазақстан және әлем тарихына арналған интерактивті энциклопедия.</p></div><div><h3>Бөлімдер</h3><p><a href="#events">Оқиғалар</a><br><a href="#people">Тұлғалар</a><br><a href="feedback/index.html">Кері байланыс</a><br></p></div><div><h3>Авторлар</h3><p><a href="portfolios/albina/index.html" target="_blank" rel="noopener">Қоныс Альбина ↗</a><br><a href="portfolios/akbota/index.html" target="_blank" rel="noopener">Іңкәрбек Ақбота ↗</a></p></div></div><p style="text-align:center;border-top:1px solid #ffffff22;padding-top:14px;font-size:9px">© 2026 Тарих әлемі · Оқу жобасы</p></footer><div class="toast" id="toast"></div>
+<script>
+const E=[[552,'Түрік қағанатының құрылуы','Қазақстан','Бумын қаған бастаған түркі мемлекеті қалыптасты.'],[603,'Батыс Түрік қағанаты','Қазақстан','Түрік қағанаты бөлінгеннен кейін жеке қағанат қалыптасты.'],[751,'Атлах шайқасы','Қазақстан','Талас өңіріндегі шайқас Орталық Азия тарихында маңызды орын алды.'],[1219,'Моңғол шапқыншылығы','Қазақстан','Отырар оқиғасынан кейін моңғол жорығы өрістеді.'],[1465,'Қазақ хандығының құрылуы','Қазақстан','Керей мен Жәнібек бастаған хандықтың қалыптасуы.'],[1789,'Француз революциясы','Әлем','Франциядағы саяси өзгерістер кезеңі.'],[1837,'Кенесары көтерілісі','Қазақстан','1837–1847 жылдардағы ұлт-азаттық қозғалыс.'],[1916,'Ұлт-азаттық көтеріліс','Қазақстан','Патша жарлығына қарсы ірі көтеріліс.'],[1917,'Алаш қозғалысы','Қазақстан','Қазақ зиялылары ұлттық автономия идеясын көтерді.'],[1945,'Екінші дүниежүзілік соғыстың аяқталуы','Әлем','Соғыс аяқталып, халықаралық тәртіп өзгерді.'],[1991,'Қазақстан тәуелсіздігі','Қазақстан','16 желтоқсанда мемлекеттік тәуелсіздік жарияланды.']];
+const API_BASE = ''; // Егер frontend пен backend бөлек доменде болса, сервер URL-ін осы жерге жазыңыз.
+const $=id=>document.getElementById(id);
+function render(){
+  const tr=window.historyTranslate||((x)=>x);
+  const q=$('search').value.toLocaleLowerCase().trim(),r=$('region').value,d=$('sort').value;
+  const a=E.filter(x=>(r==='all'||x[2]===r)&&[String(x[0]),x[1],x[3],tr(x[1]),tr(x[3])].some(v=>v.toLocaleLowerCase().includes(q))).sort((a,b)=>d==='asc'?a[0]-b[0]:b[0]-a[0]);
+  $('rows').innerHTML=a.map(x=>`<tr><td class="year">${x[0]}</td><td><b>${x[1]}</b></td><td>${x[2]}</td><td>${x[3]}</td></tr>`).join('')||'<tr><td colspan="4">Дерек табылмады.</td></tr>';
+  if(window.historyTranslatePage)window.historyTranslatePage();
+}
+['search','region','sort'].forEach(x=>$(x).addEventListener('input',render));
+document.addEventListener('history-language-change',render);
+render();
+$('timeline-list').innerHTML=E.map(x=>`<div class="time"><b>${x[0]} · ${x[1]}</b><div style="font-size:11px;color:#81715f">${x[3]}</div></div>`).join('');
+function msg(t,c=''){let b=document.createElement('div');b.className='bubble '+c;b.textContent=t;$('log').appendChild(b);$('log').scrollTop=99999}
+if($('chat'))$('chat').onsubmit=async e=>{e.preventDefault();let m=$('question').value.trim();if(!m)return;msg(m,'user');$('question').value='';$('chatStatus').textContent='AI жауап дайындап жатыр...';try{let r=await fetch(`${API_BASE}/api/chat`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:m})}),d=await r.json();if(!r.ok)throw Error(d.error);msg(d.reply);$('chatStatus').textContent='Сервер жауабы алынды.'}catch(err){msg('AI серверіне қосылмады. Жобаны Node.js серверімен іске қосып, .env ішіне Gemini API кілтін енгізіңіз. '+err.message);$('chatStatus').textContent='Сервер немесе API бапталмаған.'}};
+if($('date'))$('date').value=new Date().toISOString().slice(0,10);if($('research'))$('research').onclick=async()=>{let date=$('date').value;$('agent').textContent='Зерттеліп жатыр...';try{let r=await fetch(`${API_BASE}/api/agent/date`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({date})}),d=await r.json();if(!r.ok)throw Error(d.error);$('agent').textContent=d.result;$('agentStatus').textContent='AI жасаған бастапқы шолу. Деректерді тексеріңіз.'}catch(e){$('agent').textContent='AI агенті үшін сервер мен API кілті қажет. '+e.message}};
+document.querySelectorAll('[data-audio]').forEach(i=>i.onchange=e=>{let f=e.target.files[0];if(f)$(e.target.dataset.audio).src=URL.createObjectURL(f)});
+$('menu').onclick=()=>$('links').classList.toggle('open');document.querySelectorAll('.links a').forEach(a=>a.onclick=()=>$('links').classList.remove('open'));
+function toast(t){$('toast').textContent=t;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2800)}
+</script><script>
+window.historyTranslations = {"Тарих әлемі — интерактивті энциклопедия": ["Мир истории — интерактивная энциклопедия", "World of History — interactive encyclopedia"], "ТАРИХ ӘЛЕМІ": ["МИР ИСТОРИИ", "WORLD OF HISTORY"], "ИНТЕРАКТИВТІ ЭНЦИКЛОПЕДИЯ": ["ИНТЕРАКТИВНАЯ ЭНЦИКЛОПЕДИЯ", "INTERACTIVE ENCYCLOPEDIA"], "Оқиғалар": ["События", "Events"], "Тұлғалар": ["Личности", "People"], "Хронология": ["Хронология", "Timeline"], "Карта": ["Карта", "Map"], "Галерея": ["Галерея", "Gallery"], "Бейнеролик": ["Видео", "Video"], "Авторлар": ["Авторы", "Authors"], "Кері байланыс": ["Обратная связь", "Feedback"], "Қазақстан және әлем тарихы · Цифрлық мұра": ["История Казахстана и мира · Цифровое наследие", "Kazakhstan and world history · Digital heritage"], "Өткеннің ізі —": ["След прошлого —", "Traces of the past —"], "ұрпаққа аманат": ["наследие потомкам", "a legacy for generations"], "Тарихи оқиғаларды зерттеңіз, ұлы тұлғалармен танысыңыз және жасанды интеллект көмегімен өткен дәуірлерге саяхат жасаңыз.": ["Изучайте исторические события, знакомьтесь с великими личностями и путешествуйте в прошлое с помощью искусственного интеллекта.", "Explore historical events, discover great figures and travel through past eras with artificial intelligence."], "Энциклопедияны ашу ↗": ["Открыть энциклопедию ↗", "Explore the encyclopedia ↗"], "ТАРИХИ КЕЗЕҢДЕР": ["ИСТОРИЧЕСКИЕ ПЕРИОДЫ", "HISTORICAL PERIODS"], "ЗИЯТКЕР КӨМЕКШІЛЕР": ["УМНЫЕ ПОМОЩНИКИ", "SMART ASSISTANTS"], "ЖОБА АВТОРЫ": ["АВТОРА ПРОЕКТА", "PROJECT AUTHORS"], "Уақыт қойнауынан": ["Из глубины веков", "From the depths of time"], "Тарихи оқиғалар": ["Исторические события", "Historical events"], "Оқиғаларды іздеңіз, аймақ бойынша сүзгіден өткізіңіз және жыл ретімен сұрыптаңыз.": ["Ищите события, фильтруйте по региону и сортируйте по годам.", "Search events, filter by region and sort by year."], "Оқиға немесе жыл бойынша іздеу...": ["Поиск по событию или году...", "Search by event or year..."], "Барлық аймақ": ["Все регионы", "All regions"], "Қазақстан": ["Казахстан", "Kazakhstan"], "Әлем": ["Мир", "World"], "Ескі → жаңа": ["Старые → новые", "Oldest → newest"], "Жаңа → ескі": ["Новые → старые", "Newest → oldest"], "Жыл": ["Год", "Year"], "Тарихи оқиға": ["Историческое событие", "Historical event"], "Аймақ": ["Регион", "Region"], "Маңызы": ["Значение", "Significance"], "Дерек табылмады.": ["Данные не найдены.", "No results found."], "Тарихты жасағандар": ["Те, кто творил историю", "History makers"], "Тарихи тұлғалар": ["Исторические личности", "Historical figures"], "Ойшыл · Ғалым": ["Мыслитель · Учёный", "Thinker · Scholar"], "Әбу Насыр әл-Фараби": ["Абу Наср аль-Фараби", "Abu Nasr al-Farabi"], "Шамамен 870–950 жылдары өмір сүрген ұлы ойшыл, философ және ғалым.": ["Великий мыслитель, философ и учёный, живший примерно в 870–950 годах.", "A great thinker, philosopher and scholar who lived around 870–950."], "Қазақ хандығы": ["Казахское ханство", "Kazakh Khanate"], "Абылай хан": ["Абылай хан", "Ablai Khan"], "1711–1781 жылдары өмір сүрген қазақ ханы, ел бірлігін нығайтуға үлес қосқан тұлға.": ["Казахский хан (1711–1781), внёсший вклад в укрепление единства страны.", "A Kazakh khan (1711–1781) who helped strengthen national unity."], "Алаш қозғалысы": ["Движение Алаш", "Alash movement"], "Әлихан Бөкейхан": ["Алихан Букейханов", "Alikhan Bokeikhan"], "1866–1937 жылдары өмір сүрген қоғам және мемлекет қайраткері.": ["Общественный и государственный деятель (1866–1937).", "A public figure and statesman (1866–1937)."], "Ағартушы": ["Просветитель", "Educator"], "Ахмет Байтұрсынұлы": ["Ахмет Байтурсынов", "Akhmet Baitursynuly"], "1872–1937 жылдары өмір сүрген ағартушы, ғалым және қоғам қайраткері.": ["Просветитель, учёный и общественный деятель (1872–1937).", "An educator, scholar and public figure (1872–1937)."], "Ежелгі дәуір": ["Древний мир", "Ancient era"], "Томирис": ["Томирис", "Tomyris"], "Көне деректерде массагеттердің патшайымы ретінде сипатталған тарихи тұлға.": ["Историческая личность, описанная в древних источниках как царица массагетов.", "A historical figure described in ancient sources as queen of the Massagetae."], "Ғылым": ["Наука", "Science"], "Қаныш Сәтбаев": ["Каныш Сатпаев", "Kanysh Satbayev"], "1899–1964 жылдары өмір сүрген көрнекті геолог, академик.": ["Выдающийся геолог и академик (1899–1964).", "A prominent geologist and academician (1899–1964)."], "Ғасырлар шежіресі": ["Летопись веков", "Chronicle of centuries"], "Тарихи уақыт сызығы": ["Историческая шкала времени", "Historical timeline"], "Тарихи география": ["Историческая география", "Historical geography"], "Интерактивті карта": ["Интерактивная карта", "Interactive map"], "Қазақстанның тарихи кеңістігін географиялық карта арқылы зерттеңіз.": ["Исследуйте историческое пространство Казахстана с помощью карты.", "Explore the historical geography of Kazakhstan using the map."], "Қазақстан картасы": ["Карта Казахстана", "Map of Kazakhstan"], "OpenStreetMap. Қазіргі карта тарихи шекараларды көрсетпейді.": ["OpenStreetMap. Современная карта не показывает исторические границы.", "OpenStreetMap. The modern map does not show historical borders."], "Оңтүстік Қазақстан": ["Южный Казахстан", "Southern Kazakhstan"], "Отырар": ["Отрар", "Otrar"], "Ортағасырлық сауда және мәдениет орталығы.": ["Средневековый центр торговли и культуры.", "A medieval center of trade and culture."], "Түркістан": ["Туркестан", "Turkistan"], "Ясы қаласы": ["Город Ясы", "City of Yasi"], "Қазақ хандығы тарихындағы маңызды рухани орталық.": ["Важный духовный центр в истории Казахского ханства.", "An important spiritual center in the history of the Kazakh Khanate."], "Жетісу": ["Жетысу", "Zhetysu"], "Тарихи Жетісу": ["Историческое Жетысу", "Historical Zhetysu"], "Көне түркі және ортағасырлық мемлекеттер тарихымен байланысты өңір.": ["Регион, связанный с историей древнетюркских и средневековых государств.", "A region linked to ancient Turkic and medieval states."], "Цифрлық реконструкция": ["Цифровая реконструкция", "Digital reconstruction"], "AI тарихи галерея": ["Историческая AI-галерея", "AI history gallery"], "Суреттің атауын басыңыз — сурет толық өлшемде жаңа терезеде ашылады.": ["Нажмите на название изображения, чтобы открыть его в полном размере в новом окне.", "Click an image name to open it at full size in a new window."], "Әлем тарихы": ["Всемирная история", "World history"], "Stounhendzh": ["Стоунхендж", "Stonehenge"], "Kheops piramidasy": ["Пирамида Хеопса", "Great Pyramid of Giza"], "Afina Akropoli": ["Афинский Акрополь", "Acropolis of Athens"], "Terrakota askeri": ["Терракотовая армия", "Terracotta Army"], "Rim forumy": ["Римский форум", "Roman Forum"], "Koshpendiler": ["Кочевники", "Nomads"], "Bagdat galymdary": ["Учёные Багдада", "Scholars of Baghdad"], "Zhibek zholy Otyrar": ["Шёлковый путь — Отрар", "Silk Road — Otrar"], "Gotikalyk sobor": ["Готический собор", "Gothic cathedral"], "Kolumb kemeleri": ["Корабли Колумба", "Columbus's ships"], "Algashky temirzhol": ["Первая железная дорога", "Early railway"], "Baikonyr 1961": ["Байконур, 1961", "Baikonur, 1961"], "Қазақстан тарихы": ["История Казахстана", "History of Kazakhstan"], "Tamgaly petroglifteri": ["Петроглифы Тамгалы", "Tamgaly petroglyphs"], "Botai madenieti": ["Ботайская культура", "Botai culture"], "Altyn adam": ["Золотой человек", "Golden Man"], "Turki balbaldary": ["Тюркские балбалы", "Turkic balbals"], "Yasaui kesenesi": ["Мавзолей Ясави", "Yasawi Mausoleum"], "Qazaq khandygy": ["Казахское ханство", "Kazakh Khanate"], "Anyrakai shaiqasy": ["Аныракайская битва", "Anyrakay battle"], "Tauelsiz Qazaqstan": ["Независимый Казахстан", "Independent Kazakhstan"], "Ескерту: AI арқылы жасалған реконструкциялар тарихи кезеңдерді көрнекі түрде таныстыруға арналған.": ["Примечание: реконструкции, созданные ИИ, предназначены для визуального знакомства с историческими эпохами.", "Note: AI-generated reconstructions are intended to illustrate historical periods."], "Тарих әлемі · Бейнеролик": ["Мир истории · Видео", "World of History · Video"], "Тарих әлемі туралы видео": ["Видео о мире истории", "World of History video"], "Жобаның бейнеролигін тамашалаңыз.": ["Посмотрите видеоролик проекта.", "Watch the project video."], "Браузеріңіз видео форматын қолдамайды.": ["Ваш браузер не поддерживает видео.", "Your browser does not support this video."], "Жоба жасаушылары": ["Создатели проекта", "Project creators"], "«Тарих әлемі» жобасын әзірлеген авторлармен танысыңыз.": ["Познакомьтесь с авторами проекта «Мир истории».", "Meet the creators of the World of History project."], "Дизайн және AI мультимедиа": ["Дизайн и AI-мультимедиа", "Design and AI multimedia"], "Қоныс Альбина": ["Коныс Альбина", "Konys Albina"], "Жеке портфолиосын көру және автор туралы толық ақпарат алу.": ["Посмотреть личное портфолио и узнать больше об авторе.", "View the personal portfolio and learn more about the author."], "Портфолионы ашу ↗": ["Открыть портфолио ↗", "Open portfolio ↗"], "Бағдарламалау және боттар": ["Программирование и боты", "Programming and bots"], "Іңкәрбек Ақбота": ["Инкарбек Акбота", "Inkarbek Akbota"], "Өткенді тану — болашақты түсінудің бастауы.": ["Познание прошлого — начало понимания будущего.", "Knowing the past is the beginning of understanding the future."], "Қазақстан және әлем тарихына арналған интерактивті энциклопедия.": ["Интерактивная энциклопедия истории Казахстана и мира.", "An interactive encyclopedia of Kazakhstan and world history."], "Бөлімдер": ["Разделы", "Sections"], "Қоныс Альбина ↗": ["Коныс Альбина ↗", "Konys Albina ↗"], "Іңкәрбек Ақбота ↗": ["Инкарбек Акбота ↗", "Inkarbek Akbota ↗"], "© 2026 Тарих әлемі · Оқу жобасы": ["© 2026 Мир истории · Учебный проект", "© 2026 World of History · Educational project"], "Түрік қағанатының құрылуы": ["Образование Тюркского каганата", "Founding of the Turkic Khaganate"], "Бумын қаған бастаған түркі мемлекеті қалыптасты.": ["Сформировалось тюркское государство во главе с Бумын-каганом.", "A Turkic state formed under Bumin Qaghan."], "Батыс Түрік қағанаты": ["Западно-Тюркский каганат", "Western Turkic Khaganate"], "Түрік қағанаты бөлінгеннен кейін жеке қағанат қалыптасты.": ["После разделения Тюркского каганата образовался отдельный каганат.", "A separate khaganate formed after the division of the Turkic Khaganate."], "Атлах шайқасы": ["Атлахская битва", "Battle of Talas"], "Талас өңіріндегі шайқас Орталық Азия тарихында маңызды орын алды.": ["Сражение в Таласском регионе заняло важное место в истории Центральной Азии.", "The battle in the Talas region was significant in Central Asian history."], "Моңғол шапқыншылығы": ["Монгольское нашествие", "Mongol invasion"], "Отырар оқиғасынан кейін моңғол жорығы өрістеді.": ["После событий в Отраре монгольский поход продолжился.", "The Mongol campaign expanded after the events at Otrar."], "Қазақ хандығының құрылуы": ["Образование Казахского ханства", "Founding of the Kazakh Khanate"], "Керей мен Жәнібек бастаған хандықтың қалыптасуы.": ["Создание ханства во главе с Кереем и Жанибеком.", "Formation of the khanate led by Kerei and Janibek."], "Француз революциясы": ["Французская революция", "French Revolution"], "Франциядағы саяси өзгерістер кезеңі.": ["Период политических перемен во Франции.", "A period of political change in France."], "Кенесары көтерілісі": ["Восстание Кенесары", "Kenesary's uprising"], "1837–1847 жылдардағы ұлт-азаттық қозғалыс.": ["Национально-освободительное движение 1837–1847 годов.", "A national liberation movement of 1837–1847."], "Ұлт-азаттық көтеріліс": ["Национально-освободительное восстание", "National liberation uprising"], "Патша жарлығына қарсы ірі көтеріліс.": ["Крупное восстание против царского указа.", "A major uprising against a tsarist decree."], "Қазақ зиялылары ұлттық автономия идеясын көтерді.": ["Казахская интеллигенция выдвинула идею национальной автономии.", "Kazakh intellectuals advocated national autonomy."], "Екінші дүниежүзілік соғыстың аяқталуы": ["Окончание Второй мировой войны", "End of World War II"], "Соғыс аяқталып, халықаралық тәртіп өзгерді.": ["Война завершилась, и международный порядок изменился.", "The war ended and the international order changed."], "Қазақстан тәуелсіздігі": ["Независимость Казахстана", "Independence of Kazakhstan"], "16 желтоқсанда мемлекеттік тәуелсіздік жарияланды.": ["16 декабря была провозглашена государственная независимость.", "State independence was declared on December 16."], "Ақбота": ["Акбота", "Akbota"], "Қоныс": ["Коныс", "Konys"], "Альбина": ["Альбина", "Albina"], "Әбу Насыр әл-Фараби — Уикипедиядағы өмірбаяны": ["Абу Наср аль-Фараби — биография в Википедии", "Abu Nasr al-Farabi — Wikipedia biography"], "Абылай хан — Уикипедиядағы өмірбаяны": ["Абылай хан — биография в Википедии", "Ablai Khan — Wikipedia biography"], "Әлихан Бөкейхан — Уикипедиядағы өмірбаяны": ["Алихан Букейханов — биография в Википедии", "Alikhan Bokeikhan — Wikipedia biography"], "Ахмет Байтұрсынұлы — Уикипедиядағы өмірбаяны": ["Ахмет Байтурсынов — биография в Википедии", "Akhmet Baitursynuly — Wikipedia biography"], "Томирис — Уикипедиядағы өмірбаяны": ["Томирис — биография в Википедии", "Tomyris — Wikipedia biography"], "Қаныш Сәтбаев — Уикипедиядағы өмірбаяны": ["Каныш Сатпаев — биография в Википедии", "Kanysh Satbayev — Wikipedia biography"]};
+Object.assign(window.historyTranslations, {"Викторина": ["Викторина", "Quiz"], "Біліміңізді тексеріңіз": ["Проверьте свои знания", "Test your knowledge"], "Әлем тарихы викторинасы": ["Викторина по всемирной истории", "World history quiz"], "5 сұраққа жауап беріп, әлем тарихын қаншалықты жақсы білетініңізді анықтаңыз.": ["Ответьте на 5 вопросов и проверьте знание всемирной истории.", "Answer five questions to test your knowledge of world history."], "Викторина барысы": ["Прогресс викторины", "Quiz progress"], "Бір дұрыс жауапты таңдаңыз.": ["Выберите один правильный ответ.", "Choose one correct answer."], "Келесі сұрақ →": ["Следующий вопрос →", "Next question →"], "Нәтижені көру →": ["Посмотреть результат →", "View result →"], "Викторина аяқталды": ["Викторина завершена", "Quiz completed"], "Нәтижеңіз": ["Ваш результат", "Your result"], "↻ Қайта бастау": ["↻ Начать заново", "↻ Restart"], "Аяқталды": ["Завершено", "Completed"], "Керемет нәтиже!": ["Отличный результат!", "Excellent result!"], "Жақсы нәтиже!": ["Хороший результат!", "Good result!"], "Тарихты зерттеуді жалғастырыңыз!": ["Продолжайте изучать историю!", "Keep exploring history!"], "Ежелгі Гиза пирамидалары қай елде орналасқан?": ["В какой стране находятся древние пирамиды Гизы?", "In which country are the ancient pyramids of Giza located?"], "Грекия": ["Греция", "Greece"], "Мысыр": ["Египет", "Egypt"], "Италия": ["Италия", "Italy"], "Ирак": ["Ирак", "Iraq"], "Еуропадағы Қайта өрлеу дәуірі алғаш қай елде басталды?": ["В какой стране впервые началась эпоха Возрождения в Европе?", "In which country did the European Renaissance begin?"], "Франция": ["Франция", "France"], "Англия": ["Англия", "England"], "Испания": ["Испания", "Spain"], "Еуропада жылжымалы металл әріптермен баспа ісін дамытқан өнертапқыш кім?": ["Какой изобретатель развил книгопечатание с подвижными металлическими литерами в Европе?", "Which inventor developed printing with movable metal type in Europe?"], "Иоганн Гутенберг": ["Иоганн Гутенберг", "Johannes Gutenberg"], "Исаак Ньютон": ["Исаак Ньютон", "Isaac Newton"], "Галилео Галилей": ["Галилео Галилей", "Galileo Galilei"], "Леонардо да Винчи": ["Леонардо да Винчи", "Leonardo da Vinci"], "Француз революциясы қай жылы басталды?": ["В каком году началась Французская революция?", "In what year did the French Revolution begin?"], "Берлин қабырғасы қай жылы құлады?": ["В каком году пала Берлинская стена?", "In what year did the Berlin Wall fall?"], "Гиза пирамидалары қазіргі Мысыр аумағында орналасқан.": ["Пирамиды Гизы находятся на территории современного Египта.", "The Giza pyramids are located in modern-day Egypt."], "Қайта өрлеу дәуірі Италия қалаларында басталып, кейін Еуропаға тарады.": ["Возрождение началось в итальянских городах, а затем распространилось по Европе.", "The Renaissance began in Italian cities and then spread across Europe."], "Иоганн Гутенберг XV ғасырда Еуропада кітап басу технологиясын дамытты.": ["Иоганн Гутенберг развил технологию книгопечатания в Европе в XV веке.", "Johannes Gutenberg developed European printing technology in the 15th century."], "Француз революциясы 1789 жылы басталды.": ["Французская революция началась в 1789 году.", "The French Revolution began in 1789."], "Берлин қабырғасы 1989 жылы құлады.": ["Берлинская стена пала в 1989 году.", "The Berlin Wall fell in 1989."], "0 ұпай": ["Баллы: 0", "0 points"], "5 сұрақтың 0 сұрағына дұрыс жауап бердіңіз.": ["Вы правильно ответили на 0 из 5 вопросов.", "You answered 0 of 5 questions correctly."], "1 ұпай": ["Баллы: 1", "1 points"], "5 сұрақтың 1 сұрағына дұрыс жауап бердіңіз.": ["Вы правильно ответили на 1 из 5 вопросов.", "You answered 1 of 5 questions correctly."], "1 / 5 сұрақ": ["Вопрос 1 / 5", "Question 1 / 5"], "2 ұпай": ["Баллы: 2", "2 points"], "5 сұрақтың 2 сұрағына дұрыс жауап бердіңіз.": ["Вы правильно ответили на 2 из 5 вопросов.", "You answered 2 of 5 questions correctly."], "2 / 5 сұрақ": ["Вопрос 2 / 5", "Question 2 / 5"], "3 ұпай": ["Баллы: 3", "3 points"], "5 сұрақтың 3 сұрағына дұрыс жауап бердіңіз.": ["Вы правильно ответили на 3 из 5 вопросов.", "You answered 3 of 5 questions correctly."], "3 / 5 сұрақ": ["Вопрос 3 / 5", "Question 3 / 5"], "4 ұпай": ["Баллы: 4", "4 points"], "5 сұрақтың 4 сұрағына дұрыс жауап бердіңіз.": ["Вы правильно ответили на 4 из 5 вопросов.", "You answered 4 of 5 questions correctly."], "4 / 5 сұрақ": ["Вопрос 4 / 5", "Question 4 / 5"], "5 ұпай": ["Баллы: 5", "5 points"], "5 сұрақтың 5 сұрағына дұрыс жауап бердіңіз.": ["Вы правильно ответили на 5 из 5 вопросов.", "You answered 5 of 5 questions correctly."], "5 / 5 сұрақ": ["Вопрос 5 / 5", "Question 5 / 5"], "✓ Дұрыс! Гиза пирамидалары қазіргі Мысыр аумағында орналасқан.": ["✓ Верно! Пирамиды Гизы находятся на территории современного Египта.", "✓ Correct! The Giza pyramids are located in modern-day Egypt."], "✗ Қате. Дұрыс жауап: Мысыр. Гиза пирамидалары қазіргі Мысыр аумағында орналасқан.": ["✗ Неверно. Правильный ответ: Египет. Пирамиды Гизы находятся на территории современного Египта.", "✗ Incorrect. Correct answer: Egypt. The Giza pyramids are located in modern-day Egypt."], "✓ Дұрыс! Қайта өрлеу дәуірі Италия қалаларында басталып, кейін Еуропаға тарады.": ["✓ Верно! Возрождение началось в итальянских городах, а затем распространилось по Европе.", "✓ Correct! The Renaissance began in Italian cities and then spread across Europe."], "✗ Қате. Дұрыс жауап: Италия. Қайта өрлеу дәуірі Италия қалаларында басталып, кейін Еуропаға тарады.": ["✗ Неверно. Правильный ответ: Италия. Возрождение началось в итальянских городах, а затем распространилось по Европе.", "✗ Incorrect. Correct answer: Italy. The Renaissance began in Italian cities and then spread across Europe."], "✓ Дұрыс! Иоганн Гутенберг XV ғасырда Еуропада кітап басу технологиясын дамытты.": ["✓ Верно! Иоганн Гутенберг развил технологию книгопечатания в Европе в XV веке.", "✓ Correct! Johannes Gutenberg developed European printing technology in the 15th century."], "✗ Қате. Дұрыс жауап: Иоганн Гутенберг. Иоганн Гутенберг XV ғасырда Еуропада кітап басу технологиясын дамытты.": ["✗ Неверно. Правильный ответ: Иоганн Гутенберг. Иоганн Гутенберг развил технологию книгопечатания в Европе в XV веке.", "✗ Incorrect. Correct answer: Johannes Gutenberg. Johannes Gutenberg developed European printing technology in the 15th century."], "✓ Дұрыс! Француз революциясы 1789 жылы басталды.": ["✓ Верно! Французская революция началась в 1789 году.", "✓ Correct! The French Revolution began in 1789."], "✗ Қате. Дұрыс жауап: 1789. Француз революциясы 1789 жылы басталды.": ["✗ Неверно. Правильный ответ: 1789. Французская революция началась в 1789 году.", "✗ Incorrect. Correct answer: 1789. The French Revolution began in 1789."], "✓ Дұрыс! Берлин қабырғасы 1989 жылы құлады.": ["✓ Верно! Берлинская стена пала в 1989 году.", "✓ Correct! The Berlin Wall fell in 1989."], "✗ Қате. Дұрыс жауап: 1989. Берлин қабырғасы 1989 жылы құлады.": ["✗ Неверно. Правильный ответ: 1989. Берлинская стена пала в 1989 году.", "✗ Incorrect. Correct answer: 1989. The Berlin Wall fell in 1989."]});
+</script><script>
+(() => {
+  'use strict';
+  const dict=window.historyTranslations||{};
+  const languages=['kk','ru','en'];
+  function read(k,f){try{return localStorage.getItem(k)||f}catch{return f}}
+  function save(k,v){try{localStorage.setItem(k,v)}catch{}}
+  let language=read('tarih-language','kk');
+  if(!languages.includes(language))language='kk';
+  const modes=['off','snow','leaves','sparkles','stars'];
+  let mode=read('tarih-effect','off');
+  if(!modes.includes(mode))mode='off';
+  const text=(k,l=language)=>{
+    if(l==='kk')return k;
+    const i=l==='ru'?0:1;
+    if(dict[k])return dict[k][i];
+    const match=k.match(/^(\d+ · )(.+)$/);
+    return match&&dict[match[2]]?match[1]+dict[match[2]][i]:k;
+  };
+  window.historyLanguage=()=>language;
+  window.historyTranslate=text;
+  const original=new WeakMap(), attrs=new WeakMap();
+  const controls=document.querySelector('.history-tools');
+  const layer=document.createElement('div');
+  layer.className='history-particles';
+  layer.setAttribute('aria-hidden','true');
+  document.body.append(layer);
+  const labels={
+    kk:{language:'Тіл',effects:'Эффектілер',off:'◌ Өшіру',snow:'❄ Қар',leaves:'🍂 Жапырақ',sparkles:'✦ Ұшқын',stars:'★ Жұлдыз'},
+    ru:{language:'Язык',effects:'Эффекты',off:'◌ Выкл.',snow:'❄ Снег',leaves:'🍂 Листья',sparkles:'✦ Искры',stars:'★ Звёзды'},
+    en:{language:'Language',effects:'Effects',off:'◌ Off',snow:'❄ Snow',leaves:'🍂 Leaves',sparkles:'✦ Sparks',stars:'★ Stars'}
+  };
+  function updateControls(){
+    const l=labels[language];
+    controls.setAttribute('aria-label',l.language+' / '+l.effects);
+    controls.querySelectorAll('[data-label]').forEach(e=>e.textContent=l[e.dataset.label]);
+    controls.querySelectorAll('[data-lang]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.lang===language));
+    controls.querySelectorAll('[data-effect]').forEach(e=>{e.textContent=l[e.dataset.effect];e.setAttribute('aria-pressed',e.dataset.effect===mode)});
+  }
+  function translatePage(){
+    document.documentElement.lang=language;
+    const walker=document.createTreeWalker(document.documentElement,NodeFilter.SHOW_TEXT);
+    let n;
+    while(n=walker.nextNode()){
+      const p=n.parentElement;
+      if(!p||p.closest('script,style,noscript,.history-tools,.history-particles,.history-assistant'))continue;
+      if(!original.has(n))original.set(n,n.nodeValue);
+      const raw=original.get(n),k=raw.trim();
+      if(k)n.nodeValue=raw.replace(k,text(k));
+    }
+    document.querySelectorAll('[title],[placeholder],[alt],[aria-label]').forEach(el=>{
+      if(el.closest('.history-tools,.history-particles,.history-assistant'))return;
+      if(!attrs.has(el))attrs.set(el,{});
+      const a=attrs.get(el);
+      for(const name of ['title','placeholder','alt','aria-label']){
+        if(!el.hasAttribute(name))continue;
+        if(!(name in a))a[name]=el.getAttribute(name);
+        el.setAttribute(name,text(a[name]));
+      }
+    });
+    updateControls();
+  }
+  function animate(){
+    layer.replaceChildren();layer.dataset.mode=mode;
+    if(mode==='off'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    const configs={
+      snow:{symbols:['❄','❅','❆','•'],colors:['#fff','#c5e5fb','#f4fbff']},
+      leaves:{symbols:['🍂','🍁','🍃'],colors:['#be7036','#caa352']},
+      sparkles:{symbols:['✧','✦','·'],colors:['#eec16a','#b98a39','#ffebac']},
+      stars:{symbols:['★','✦','✧'],colors:['#ffe2a0','#d6a953','#fff7de']}
+    };
+    const c=configs[mode],count=innerWidth<600?24:46;
+    for(let i=0;i<count;i++){
+      const el=document.createElement('span');el.className='history-particle';
+      el.textContent=c.symbols[i%c.symbols.length];
+      const duration=mode==='stars'?2+Math.random()*4:6+Math.random()*9;
+      el.style.cssText='--x:'+Math.random()*100+'%;--y:'+Math.random()*100+'%;--size:'+(9+Math.random()*18)+'px;--tone:'+c.colors[i%c.colors.length]+';--duration:'+duration+'s;--delay:'+(-Math.random()*duration)+'s;--drift:'+(-80+Math.random()*160)+'px';
+      layer.append(el);
+    }
+  }
+  controls.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.lang){language=b.dataset.lang;save('tarih-language',language);translatePage();document.dispatchEvent(new Event('history-language-change'))}
+    if(b.dataset.effect){mode=b.dataset.effect;save('tarih-effect',mode);updateControls();animate()}
+  });
+  window.historyTranslatePage=translatePage;
+  translatePage();animate();
+})();
+
+</script><script id="world-history-quiz">
+(() => {
+  'use strict';
+  const questions = [
+    {question:'Ежелгі Гиза пирамидалары қай елде орналасқан?', options:['Грекия','Мысыр','Италия','Ирак'], correct:1, explanation:'Гиза пирамидалары қазіргі Мысыр аумағында орналасқан.'},
+    {question:'Еуропадағы Қайта өрлеу дәуірі алғаш қай елде басталды?', options:['Франция','Англия','Испания','Италия'], correct:3, explanation:'Қайта өрлеу дәуірі Италия қалаларында басталып, кейін Еуропаға тарады.'},
+    {question:'Еуропада жылжымалы металл әріптермен баспа ісін дамытқан өнертапқыш кім?', options:['Иоганн Гутенберг','Исаак Ньютон','Галилео Галилей','Леонардо да Винчи'], correct:0, explanation:'Иоганн Гутенберг XV ғасырда Еуропада кітап басу технологиясын дамытты.'},
+    {question:'Француз революциясы қай жылы басталды?', options:['1492','1689','1789','1815'], correct:2, explanation:'Француз революциясы 1789 жылы басталды.'},
+    {question:'Берлин қабырғасы қай жылы құлады?', options:['1961','1989','1995','2001'], correct:1, explanation:'Берлин қабырғасы 1989 жылы құлады.'}
+  ];
+  const $q=id=>document.getElementById(id);
+  let index=0,score=0,answered=false;
+  const options=$q('quiz-options'),next=$q('quiz-next');
+  function showQuestion(focus=false) {
+    answered=false;
+    const item=questions[index];
+    $q('quiz-question-panel').hidden=false;
+    $q('quiz-result').hidden=true;
+    $q('quiz-counter').textContent=(index+1)+' / '+questions.length+' сұрақ';
+    $q('quiz-score').textContent=score+' ұпай';
+    $q('quiz-progress').style.width=((index+1)/questions.length*100)+'%';
+    $q('quiz-progress').parentElement.setAttribute('aria-valuenow',index+1);
+    $q('quiz-question').textContent=item.question;
+    $q('quiz-feedback').textContent='Бір дұрыс жауапты таңдаңыз.';
+    options.replaceChildren();
+    item.options.forEach((label,i)=>{
+      const button=document.createElement('button');
+      button.type='button';button.className='quiz-option';
+      const letter=document.createElement('span');letter.className='quiz-letter';letter.textContent='ABCD'[i];
+      const text=document.createElement('span');text.textContent=label;
+      button.append(letter,text);
+      button.addEventListener('click',()=>answer(i));
+      options.append(button);
+    });
+    next.disabled=true;
+    next.textContent=index===questions.length-1?'Нәтижені көру →':'Келесі сұрақ →';
+    window.historyTranslatePage?.();
+    if(focus)$q('quiz-question').focus();
+  }
+  function answer(i) {
+    if(answered)return;
+    answered=true;
+    const item=questions[index],correct=i===item.correct;
+    if(correct)score++;
+    [...options.children].forEach((button,j)=>{
+      button.disabled=true;
+      if(j===item.correct)button.classList.add('correct');
+      if(j===i&&!correct)button.classList.add('incorrect');
+    });
+    $q('quiz-feedback').textContent=(correct?'✓ Дұрыс! ':'✗ Қате. Дұрыс жауап: '+item.options[item.correct]+'. ')+item.explanation;
+    $q('quiz-score').textContent=score+' ұпай';
+    next.disabled=false;
+    window.historyTranslatePage?.();
+    next.focus();
+  }
+  next.addEventListener('click',()=>{
+    if(!answered)return;
+    if(index<questions.length-1){index++;showQuestion(true);return}
+    $q('quiz-question-panel').hidden=true;
+    $q('quiz-result').hidden=false;
+    $q('quiz-counter').textContent='Аяқталды';
+    $q('quiz-final-score').textContent=score+' / '+questions.length;
+    $q('quiz-result-title').textContent=score===5?'Керемет нәтиже!':score>=3?'Жақсы нәтиже!':'Тарихты зерттеуді жалғастырыңыз!';
+    $q('quiz-result-detail').textContent=questions.length+' сұрақтың '+score+' сұрағына дұрыс жауап бердіңіз.';
+    window.historyTranslatePage?.();
+    $q('quiz-final-score').focus();
+  });
+  $q('quiz-restart').addEventListener('click',()=>{index=0;score=0;showQuestion(true)});
+  showQuestion();
+})();
+</script><script src="features/history-webllm.js"></script><script src="features/history-chat-data.js"></script><script src="features/history-chat.js"></script></body></html>
