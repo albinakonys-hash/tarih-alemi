@@ -1,4 +1,4 @@
-#history-today,#history-guide,#history-game{scroll-margin-top:145px}
+#history-today,#history-game{scroll-margin-top:145px}
 .hx-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .hx-date{border:1px solid var(--line);background:var(--paper);padding:9px 15px;color:var(--brown);font-weight:800;border-radius:6px}
 .hx-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;margin-top:18px}
@@ -11,14 +11,8 @@
 .hx-control{appearance:none;border:1px solid var(--gold);border-radius:6px;background:var(--paper);color:var(--brown);padding:9px 13px;font-weight:700;cursor:pointer}
 .hx-control:hover,.hx-control[aria-pressed=true]{background:var(--brown);color:#fff4e4}
 .hx-control:disabled{opacity:.5;cursor:default}
-.hx-guide{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:20px}
-.hx-topics{display:flex;flex-direction:column;gap:8px}
-.hx-topics button{text-align:left}
-.hx-guide-detail{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:22px}
-.hx-guide-detail h3{font:700 28px 'Cormorant Garamond',Georgia;margin:0 0 8px}
-.hx-guide-detail p{font-size:14px;line-height:1.8;min-height:5em}
 .hx-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-@media(max-width:900px){.hx-guide{grid-template-columns:1fr}#history-today,#history-guide,#history-game{scroll-margin-top:90px}}
+@media(max-width:900px){.hx-guide{grid-template-columns:1fr}#history-today,#history-game{scroll-margin-top:90px}}
 
 .hx-game-panel{background:var(--paper);border:1px solid var(--line);padding:clamp(14px,3vw,26px);border-radius:8px;box-shadow:0 8px 25px #4c38200d}
 .hx-game-top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
@@ -63,13 +57,7 @@
 @media(max-width:620px){.hx-page nav{padding:14px 18px;gap:10px;justify-content:center;text-align:center}.hx-page .links{justify-content:center;width:100%;gap:4px}.hx-page .links a{padding:6px 8px;font-size:11px}.hx-page main{padding:20px 16px 65px}.hx-page .hx-game-panel{padding:12px}.hx-page .hx-guide-detail{padding:16px}}
 
 /* Feature links must never inherit the chat widget's fixed overlay styles. */
-.hx-feature-nav{display:block;position:relative;inset:auto;width:100%;min-width:0;background:#f8efdf;border-top:1px solid #e6d4b7;border-bottom:1px solid #d9c6a6;box-sizing:border-box}
-.hx-feature-inner{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:810px;width:100%;margin:0 auto;padding:11px 20px;box-sizing:border-box}
-.hx-feature-inner .hx-feature-link{display:flex;align-items:center;justify-content:center;position:static;inset:auto;min-width:0;min-height:44px;text-align:center;text-decoration:none;padding:9px 12px;background:#fff9ee;border:1px solid #cdb28a;border-radius:7px;font:700 13px/1.35 Manrope,Arial,sans-serif;color:#67492f;overflow-wrap:anywhere;transition:background .18s ease,color .18s ease,border-color .18s ease}
-.hx-feature-inner .hx-feature-link:hover,.hx-feature-inner .hx-feature-link[aria-current=page]{background:#674a33;color:#fff3dc;border-color:#674a33}
-.hx-feature-inner .hx-feature-link:focus-visible{outline:2px solid #986f3f;outline-offset:3px}
 .hx-page{width:100%;min-width:0}
-.hx-page .hx-feature-nav{flex:none}
 .hx-page header,.hx-page main,.hx-page footer{width:100%;min-width:0;flex-shrink:0}
 .hx-page nav{width:100%;min-width:0;box-sizing:border-box;gap:16px}
 .hx-page nav .hx-brand{white-space:normal;min-width:0}
@@ -89,8 +77,6 @@
 .hx-page .hx-guide-detail p{min-height:0}
 .hx-page .hx-game-feedback{min-height:34px}
 @media(max-width:620px){
- .hx-feature-inner{gap:8px;padding:9px 12px}
- .hx-feature-inner .hx-feature-link{min-height:46px;font-size:11px;padding:8px 5px}
  .hx-page nav{padding:13px 16px;justify-content:space-between;text-align:left;flex-wrap:nowrap;gap:8px}
  .hx-page .hx-brand{font-size:20px;letter-spacing:.7px;max-width:66%}
  .hx-page .hx-brand small{font-size:8px;letter-spacing:1px}
@@ -105,7 +91,52 @@
  .hx-page .hx-match{min-height:76px;font-size:12px;padding:9px 7px}
  .hx-page .hx-game-board h3{font-size:12px}
 }
-@media(prefers-reduced-motion:reduce){.hx-feature-inner .hx-feature-link{transition:none}}
 /* Account for the new navigation row when jumping to existing home sections. */
-body:not(.hx-page) main>.section{scroll-margin-top:190px}
-@media(max-width:900px){body:not(.hx-page) main>.section{scroll-margin-top:218px}}
+body:not(.hx-page) main>.section{scroll-margin-top:130px}
+@media(max-width:900px){body:not(.hx-page) main>.section{scroll-margin-top:155px}}
+
+/* Same effects and toolbar on the history subpages. */
+.history-tools{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:13px;flex-wrap:wrap;padding:9px 16px;background:#f8ecd8;color:#503b29;border-bottom:1px solid #d8bd94;font:600 12px/1.3 system-ui,sans-serif;box-shadow:0 3px 12px #3c2a1810;letter-spacing:0}
+.history-tool-group{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.history-tool-label{font-size:11px;font-weight:700;margin-right:5px;color:#775b3f}
+.history-tools button{display:inline-flex;align-items:center;justify-content:center;gap:4px;border:1px solid #cfb48a;background:#fff8eb;color:#503b29;font:inherit;letter-spacing:0;line-height:1.3;border-radius:6px;padding:6px 9px;margin:0;cursor:pointer;min-height:32px;box-shadow:none;text-transform:none;transition:background .2s,border-color .2s}
+.history-tools button:hover{background:#f1dfbf;border-color:#a77b45}
+.history-tools button[aria-pressed="true"]{background:#715034;color:#fff8e8;border-color:#715034}
+.history-tools button:focus-visible{outline:3px solid #b58a50;outline-offset:2px}
+.history-particles{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999;overflow:hidden}
+.history-particle{position:absolute;top:-12vh;left:var(--x);color:var(--tone);font:var(--size)/1 Georgia,serif;text-shadow:0 0 5px #4d3a2355;opacity:0;animation:history-fall var(--duration) linear var(--delay) infinite;will-change:transform}
+.history-particles[data-mode="stars"] .history-particle{top:var(--y);animation:history-twinkle var(--duration) ease-in-out var(--delay) infinite;text-shadow:0 0 7px #d8b060}
+@keyframes history-fall{0%{transform:translate3d(0,-4vh,0) rotate(0);opacity:0}8%{opacity:.85}90%{opacity:.8}100%{transform:translate3d(var(--drift),120vh,0) rotate(260deg);opacity:0}}
+@keyframes history-twinkle{0%,100%{opacity:0;transform:scale(.5)}50%{opacity:.9;transform:scale(1.2)}}
+.history-tools-static{position:relative}
+@media(max-width:900px){header:has(.history-tools) #links{top:100%;} }
+@media(max-width:650px){.history-tools{gap:6px;padding:7px 5px}.history-tool-group{gap:3px;justify-content:center}.history-tool-label{font-size:10px;margin-right:2px}.history-tools button{padding:5px 6px;font-size:11px;min-height:30px}.section{scroll-margin-top:150px}}
+@media(prefers-reduced-motion:reduce){.history-particles{display:none}.history-tools button{transition:none}}
+@media print{.history-tools,.history-particles,.history-assistant{display:none!important}}
+@media(min-width:901px){.section{scroll-margin-top:124px}}
+
+
+/* Unified primary menu on every page; feature links use the same layout as other links. */
+body:not(.hx-page) nav{gap:18px}
+body:not(.hx-page) nav .brand{flex-shrink:0}
+body:not(.hx-page) #links{justify-content:flex-end;gap:8px 14px}
+body:not(.hx-page) #links a.hx-feature-link{position:static;inset:auto}
+.hx-page header{position:sticky;top:0;z-index:9;background:#fbf6ec}
+.hx-page nav{max-width:1200px;flex-wrap:nowrap;justify-content:space-between;gap:18px;padding:13px 22px}
+.hx-page .hx-brand{flex-shrink:0}
+.hx-page nav .links{display:flex;justify-content:flex-end;gap:8px 14px;flex-wrap:wrap;min-width:0;width:auto;flex-shrink:1}
+.hx-page nav .links a{position:static;inset:auto;border:0;border-radius:0;background:transparent;min-height:0;padding:0;font:800 10px/1.65 Manrope,Arial,sans-serif;color:#6e5945}
+.hx-page nav .links a:hover,.hx-page nav .links a[aria-current=page]{color:var(--brown);text-decoration:underline;text-underline-offset:4px;background:transparent}
+.hx-page .menu{display:none}
+.hx-page .history-tools{gap:13px;flex-wrap:wrap;padding:9px 16px}
+.hx-page .history-tools span{margin-right:5px}
+.hx-page .history-tools button{font:inherit;min-height:32px;padding:6px 9px}
+@media(max-width:900px){
+ body:not(.hx-page) #links{justify-content:flex-start;gap:12px}
+ .hx-page nav{padding:13px 16px;gap:8px}
+ .hx-page .menu{display:block;background:none;color:var(--brown);border:1px solid var(--line);padding:8px;cursor:pointer}
+ .hx-page nav .links{display:none;position:absolute;top:100%;left:0;right:0;width:100%;padding:16px;background:#fbf6ec;box-shadow:0 6px 16px #33241a20;max-height:65vh;overflow:auto;flex-direction:column;gap:12px;flex-wrap:nowrap;align-items:flex-start}
+ .hx-page nav .links.open{display:flex}
+ .hx-page nav .links a{font-size:13px;padding:4px}
+}
+@media(max-width:650px){.hx-page .history-tools{gap:6px;padding:7px 5px}.hx-page .history-tools button{padding:5px 6px;font-size:11px;min-height:30px}}

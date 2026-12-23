@@ -1,17 +1,10 @@
 (() => {
 'use strict';
 const C={
-kk:{today:'Бүгін тарихта',todayLead:'Осы күнге сәйкес тарихи оқиғалар мен дереккөздер.',guide:'Аудиогид',guideLead:'Тақырыпты таңдап, тарихи әңгімелерді тыңдаңыз.',source:'Дереккөз ↗',loading:'Бүгінгі деректер ізделуде…',empty:'Осы күнге арналған қысқаша дерек табылмады. Күннің энциклопедиялық бетін ашыңыз.',wiki:'Күннің Wikipedia бетін ашу',fallback:'Қазақша дерек жеткіліксіз болғандықтан, төменде басқа тілдегі дереккөздер берілген.',listen:'▶ Тыңдау',stop:'■ Тоқтату',speaking:'Аудиогид оқып жатыр…',done:'Тыңдау аяқталды.',noVoice:'Бұл құрылғыда қазақша дауыс қолжетімсіз. Мәтінді оқуға немесе басқа тілге ауысуға болады.',error:'Дыбысты ойнату мүмкін болмады.',topics:'Аудиогид тақырыптары',refresh:'Жаңарту'},
-ru:{today:'Сегодня в истории',todayLead:'Исторические события этой даты и их источники.',guide:'Аудиогид',guideLead:'Выберите тему и послушайте исторический рассказ.',source:'Источник ↗',loading:'Ищем события этого дня…',empty:'Краткие сведения не найдены. Откройте энциклопедическую страницу даты.',wiki:'Открыть дату в Wikipedia',fallback:'Сведений на русском недостаточно. Ниже представлены источники на другом языке.',listen:'▶ Слушать',stop:'■ Остановить',speaking:'Аудиогид читает…',done:'Прослушивание завершено.',noVoice:'На устройстве нет русского голоса. Можно прочитать текст или сменить язык.',error:'Не удалось воспроизвести звук.',topics:'Темы аудиогида',refresh:'Обновить'},
-en:{today:'Today in history',todayLead:'Historical events on this date and their sources.',guide:'Audio guide',guideLead:'Choose a topic and listen to a historical story.',source:'Source ↗',loading:'Finding events for this date…',empty:'No short entries found. Open the encyclopedia page for this date.',wiki:'Open this date in Wikipedia',fallback:'Sources in another language are shown below.',listen:'▶ Listen',stop:'■ Stop',speaking:'Audio guide is speaking…',done:'Finished listening.',noVoice:'An English voice is not available on this device. Read the text or switch languages.',error:'Audio could not be played.',topics:'Audio guide topics',refresh:'Refresh'}
+kk:{today:'Бүгін тарихта',todayLead:'Осы күнге сәйкес тарихи оқиғалар мен дереккөздер.',source:'Дереккөз ↗',loading:'Бүгінгі деректер ізделуде…',empty:'Осы күнге арналған қысқаша дерек табылмады. Күннің энциклопедиялық бетін ашыңыз.',wiki:'Күннің Wikipedia бетін ашу',fallback:'Қазақша дерек жеткіліксіз болғандықтан, төменде басқа тілдегі дереккөздер берілген.',refresh:'Жаңарту'},
+ru:{today:'Сегодня в истории',todayLead:'Исторические события этой даты и их источники.',source:'Источник ↗',loading:'Ищем события этого дня…',empty:'Краткие сведения не найдены. Откройте энциклопедическую страницу даты.',wiki:'Открыть дату в Wikipedia',fallback:'Сведений на русском недостаточно. Ниже представлены источники на другом языке.',refresh:'Обновить'},
+en:{today:'Today in history',todayLead:'Historical events on this date and their sources.',source:'Source ↗',loading:'Finding events for this date…',empty:'No short entries found. Open the encyclopedia page for this date.',wiki:'Open this date in Wikipedia',fallback:'Sources in another language are shown below.',refresh:'Refresh'}
 };
-const guides=[
-[['Қазақ хандығы','Қазақ хандығы XV ғасырдың ортасында Керей мен Жәнібек сұлтандардың бастауымен қалыптасты. Оның негізін қалаған кезең шамамен 1465–1466 жылдарға жатқызылады. Хандықтың құрылуы қазақ мемлекеттілігінің тарихындағы маңызды белес болды.'],['Казахское ханство','Казахское ханство возникло в середине пятнадцатого века под руководством Керея и Жанибека. Его образование обычно относят к 1465–1466 годам. Это важный этап истории казахской государственности.'],['The Kazakh Khanate','The Kazakh Khanate emerged in the mid-fifteenth century under Kerey and Janibek. Its formation is commonly dated to around 1465–1466. It marked an important stage in the history of Kazakh statehood.']],
-[['Ұлы Жібек жолы','Ұлы Жібек жолы — Еуразияны байланыстырған сауда жолдарының желісі. Қазақстан аумағындағы Тараз, Отырар және басқа қалалар сауда мен мәдени алмасудың орталықтарына айналды. Бұл жолдар арқылы тауарлармен бірге білім, өнер және дәстүрлер тарады.'],['Великий Шёлковый путь','Великий Шёлковый путь был сетью торговых маршрутов Евразии. Тараз, Отырар и другие города на территории Казахстана стали центрами торговли и культурного обмена. Вместе с товарами распространялись знания, искусство и традиции.'],['The Silk Road','The Silk Road was a network of trade routes across Eurasia. Taraz, Otrar and other cities in present-day Kazakhstan became centers of commerce and cultural exchange. Along these routes, ideas, art and traditions traveled alongside goods.']],
-[['Әбу Насыр әл-Фараби','Әл-Фараби — ортағасырлық көрнекті философ және ғалым. Ол шамамен 870 жылы дүниеге келген. Логика, музыка және философия салаларында еңбектер жазып, ғылым тарихында үлкен із қалдырды.'],['Аль-Фараби','Аль-Фараби был выдающимся средневековым философом и учёным. Он родился примерно в 870 году. Его труды по логике, музыке и философии занимают важное место в истории науки.'],['Al-Farabi','Al-Farabi was a prominent medieval philosopher and scholar. He was born around the year 870. His works on logic, music and philosophy hold an important place in the history of learning.']],
-[['Қазақстан тәуелсіздігі','Қазақстан 1991 жылғы 16 желтоқсанда мемлекеттік тәуелсіздігін жариялады. Осы күні мемлекеттік тәуелсіздік туралы конституциялық заң қабылданды. Бұл Қазақстанның қазіргі тарихындағы маңызды кезеңнің басталуын білдірді.'],['Независимость Казахстана','16 декабря 1991 года Казахстан провозгласил государственную независимость. В этот день был принят конституционный закон о государственной независимости. Так начался новый этап современной истории страны.'],['Kazakhstan’s independence','Kazakhstan declared its state independence on 16 December 1991. A constitutional law on state independence was adopted that day. It marked the beginning of a new chapter in the country’s modern history.']],
-[['Ежелгі Мысыр','Ежелгі Мысыр өркениеті Ніл өзенінің бойында дамыды. Мысырлықтар жазу, сәулет және ауыл шаруашылығы салаларында маңызды жетістіктерге жетті. Гиза пирамидалары сол дәуірдің сәулет мұрасын көрсетеді.'],['Древний Египет','Древнеегипетская цивилизация развивалась вдоль реки Нил. Египтяне достигли значительных успехов в письменности, архитектуре и земледелии. Пирамиды Гизы напоминают об архитектурном наследии этой эпохи.'],['Ancient Egypt','Ancient Egyptian civilization developed along the Nile River. Egyptians achieved remarkable advances in writing, architecture and agriculture. The pyramids of Giza demonstrate the architectural legacy of that era.']]
-];
 const facts={
 '12-23':[[1947,['Алғашқы транзистордың көрсетілімі','Демонстрация первого транзистора','Demonstration of the first transistor'],['Джон Бардин мен Уолтер Браттейн Bell зертханасында жаңа электрондық құрылғыны көрсетті.','Джон Бардин и Уолтер Браттейн представили новое электронное устройство в Bell Labs.','John Bardeen and Walter Brattain presented their new electronic device at Bell Labs.'],'https://www.computerhistory.org/tdih/december/23/'],[1913,['АҚШ Федералдық резерв жүйесінің құрылуы','Создание Федеральной резервной системы США','Creation of the US Federal Reserve System'],['Президент Вудро Вильсон АҚШ орталық банк жүйесінің негізін қалаған заңға қол қойды.','Президент Вудро Вильсон подписал закон, положивший начало центральной банковской системе США.','President Woodrow Wilson signed the law that established the US central banking system.'],'https://www.federalreservehistory.org/essays/federal-reserve-act-signed']],
 '12-16':[[1991,['Қазақстанның тәуелсіздігі','Независимость Казахстана','Kazakhstan’s independence'],['Мемлекеттік тәуелсіздік туралы конституциялық заң қабылданды.','Принят конституционный закон о государственной независимости.','The constitutional law on state independence was adopted.'],'https://adilet.zan.kz/kaz/docs/Z910004400_']]
@@ -19,23 +12,91 @@ const facts={
 const main=document.querySelector('main'),header=document.querySelector('.history-tools'),nav=document.querySelector('#links');
 if(!main||!header||!nav)return;
 const page=document.body.dataset.historyPage||'home';
-const routes=[['today','hx-nav-day','history-today.html'],['guide','hx-nav-guide','history-guide.html'],['game','hx-nav-game','history-game.html']];
-const names={kk:{home:'Басты бет',today:'Бүгін тарихта',guide:'Аудиогид',game:'Тарихи ойын',site:'ТАРИХ ӘЛЕМІ',sub:'ИНТЕРАКТИВТІ ЭНЦИКЛОПЕДИЯ',language:'Тіл'},ru:{home:'Главная',today:'Сегодня в истории',guide:'Аудиогид',game:'Историческая игра',site:'МИР ИСТОРИИ',sub:'ИНТЕРАКТИВНАЯ ЭНЦИКЛОПЕДИЯ',language:'Язык'},en:{home:'Home',today:'Today in history',guide:'Audio guide',game:'History match',site:'WORLD OF HISTORY',sub:'INTERACTIVE ENCYCLOPEDIA',language:'Language'}};
+const routes=[['today','hx-nav-day','history-today.html'],['game','hx-nav-game','history-game.html']];
+const names={kk:{home:'Басты бет',today:'Бүгін тарихта',game:'Тарихи ойын',site:'ТАРИХ ӘЛЕМІ',sub:'ИНТЕРАКТИВТІ ЭНЦИКЛОПЕДИЯ',language:'Тіл'},ru:{home:'Главная',today:'Сегодня в истории',game:'Историческая игра',site:'МИР ИСТОРИИ',sub:'ИНТЕРАКТИВНАЯ ЭНЦИКЛОПЕДИЯ',language:'Язык'},en:{home:'Home',today:'Today in history',game:'History match',site:'WORLD OF HISTORY',sub:'INTERACTIVE ENCYCLOPEDIA',language:'Language'}};
 const standalone=routes.some(r=>r[0]===page);
 if(standalone){
  let initial='kk';try{const saved=localStorage.getItem('tarih-language');if(C[saved])initial=saved}catch{}
  window.historyLanguage=()=>initial;document.documentElement.lang=initial;
+ const syncLanguage=()=>{let saved;try{saved=localStorage.getItem('tarih-language')}catch{}if(C[saved]&&saved!==initial){initial=saved;document.documentElement.lang=initial;document.dispatchEvent(new Event('history-language-change'))}};
+ window.addEventListener('pageshow',e=>{if(e.persisted)syncLanguage()});
+ window.addEventListener('storage',e=>{if(e.key==='tarih-language')syncLanguage()});
  header.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(!b||!C[b.dataset.lang])return;initial=b.dataset.lang;document.documentElement.lang=initial;try{localStorage.setItem('tarih-language',initial)}catch{}document.dispatchEvent(new Event('history-language-change'))});
 }
 const lang=()=>{const l=window.historyLanguage?.()||document.documentElement.lang;return C[l]?l:'kk'};
 const ix=l=>({kk:0,ru:1,en:2}[l]);
 const $=id=>document.getElementById(id);
-// Keep feature navigation separate from the fixed-position Tarih AI widget.
-const featureNav=document.createElement('div');featureNav.className='hx-feature-nav';featureNav.setAttribute('role','navigation');
-const featureInner=document.createElement('div');featureInner.className='hx-feature-inner';featureNav.append(featureInner);header.after(featureNav);
-for(const [key,id,target] of routes){const a=document.createElement('a');a.id=id;a.className='hx-feature-link';a.href=target;a.onclick=()=>nav.classList.remove('open');if(key===page)a.setAttribute('aria-current','page');featureInner.append(a)}
+if(standalone){
+ const controls=header;
+ const read=(k,f)=>{try{return localStorage.getItem(k)||f}catch{return f}};
+ const save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+  const modes=['off','snow','leaves','sparkles','stars'];
+  let mode=read('tarih-effect','off');
+  if(!modes.includes(mode))mode='off';
+  const layer=document.createElement('div');
+  layer.className='history-particles';
+  layer.setAttribute('aria-hidden','true');
+  document.body.append(layer);
+  const labels={
+    kk:{language:'Тіл',effects:'Эффектілер',off:'◌ Өшіру',snow:'❄ Қар',leaves:'🍂 Жапырақ',sparkles:'✦ Ұшқын',stars:'★ Жұлдыз'},
+    ru:{language:'Язык',effects:'Эффекты',off:'◌ Выкл.',snow:'❄ Снег',leaves:'🍂 Листья',sparkles:'✦ Искры',stars:'★ Звёзды'},
+    en:{language:'Language',effects:'Effects',off:'◌ Off',snow:'❄ Snow',leaves:'🍂 Leaves',sparkles:'✦ Sparks',stars:'★ Stars'}
+  };
+  function updateControls(){
+    const language=lang(),l=labels[language];
+    controls.setAttribute('aria-label',l.language+' / '+l.effects);
+    controls.querySelectorAll('[data-label]').forEach(e=>e.textContent=l[e.dataset.label]);
+    controls.querySelectorAll('[data-lang]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.lang===language));
+    controls.querySelectorAll('[data-effect]').forEach(e=>{e.textContent=l[e.dataset.effect];e.setAttribute('aria-pressed',e.dataset.effect===mode)});
+  }
+  function animate(){
+    layer.replaceChildren();layer.dataset.mode=mode;
+    if(mode==='off'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    const configs={
+      snow:{symbols:['❄','❅','❆','•'],colors:['#fff','#c5e5fb','#f4fbff']},
+      leaves:{symbols:['🍂','🍁','🍃'],colors:['#be7036','#caa352']},
+      sparkles:{symbols:['✧','✦','·'],colors:['#eec16a','#b98a39','#ffebac']},
+      stars:{symbols:['★','✦','✧'],colors:['#ffe2a0','#d6a953','#fff7de']}
+    };
+    const c=configs[mode],count=innerWidth<600?24:46;
+    for(let i=0;i<count;i++){
+      const el=document.createElement('span');el.className='history-particle';
+      el.textContent=c.symbols[i%c.symbols.length];
+      const duration=mode==='stars'?2+Math.random()*4:6+Math.random()*9;
+      el.style.cssText='--x:'+Math.random()*100+'%;--y:'+Math.random()*100+'%;--size:'+(9+Math.random()*18)+'px;--tone:'+c.colors[i%c.colors.length]+';--duration:'+duration+'s;--delay:'+(-Math.random()*duration)+'s;--drift:'+(-80+Math.random()*160)+'px';
+      layer.append(el);
+    }
+  }
 
-function navLabels(){const l=lang(),n=names[l];featureNav.setAttribute('aria-label',({kk:'Қосымша бөлімдер',ru:'Дополнительные разделы',en:'More sections'})[l]);for(const [key,id] of routes)$(id).textContent=n[key];if(standalone){for(const [id,key] of [['hx-home','home'],['hx-back','home'],['hx-brand','site'],['hx-sub','sub'],['hx-language','language']])if($(id))$(id).textContent=n[key];header.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===l)));document.title=n[page]+' — '+n.site;}}
+ controls.addEventListener('click',e=>{const b=e.target.closest('[data-effect]');if(!b||!modes.includes(b.dataset.effect))return;mode=b.dataset.effect;save('tarih-effect',mode);updateControls();animate()});
+ document.addEventListener('history-language-change',updateControls);
+ function syncEffect(){const next=read('tarih-effect','off');mode=modes.includes(next)?next:'off';updateControls();animate()}
+ window.addEventListener('pageshow',e=>{if(e.persisted)syncEffect()});
+ window.addEventListener('storage',e=>{if(e.key==='tarih-effect')syncEffect()});
+ updateControls();animate();
+}
+
+// Add the two feature links alongside the existing main navigation.
+for(const [key,id,target] of routes){
+ const a=document.createElement('a');a.id=id;a.className='hx-feature-link';a.href=target;
+ a.onclick=()=>nav.classList.remove('open');if(key===page)a.setAttribute('aria-current','page');
+ const feedback=nav.querySelector('[href="feedback/index.html"]');
+ nav.insertBefore(a,feedback||null);
+}
+const navCopy={kk:['Оқиғалар','Тұлғалар','Хронология','Карта','Галерея','Викторина','Бейнеролик','Авторлар','Кері байланыс'],ru:['События','Личности','Хронология','Карта','Галерея','Викторина','Видеоролик','Авторы','Обратная связь'],en:['Events','Figures','Timeline','Map','Gallery','Quiz','Video','Authors','Feedback']};
+function navLabels(){const l=lang(),n=names[l];for(const [key,id] of routes)$(id).textContent=n[key];
+ if(standalone){
+ for(const [id,key] of [['hx-home','home'],['hx-back','home'],['hx-brand','site'],['hx-sub','sub']])if($(id))$(id).textContent=n[key];
+ nav.querySelectorAll('[data-nav-index]').forEach(a=>a.textContent=navCopy[l][Number(a.dataset.navIndex)]);
+ header.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===l)));
+ document.title=n[page]+' — '+n.site;
+ const menu=$('menu');if(menu)menu.setAttribute('aria-label',({kk:'Мәзір',ru:'Меню',en:'Menu'})[l]);
+ }}
+if(standalone){
+ const menu=$('menu');
+ if(menu){menu.onclick=()=>menu.setAttribute('aria-expanded',String(nav.classList.toggle('open')));
+ nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}));}
+}
 document.addEventListener('history-language-change',navLabels);navLabels();
 if(!standalone){
  const old=routes.find(r=>location.hash==='#history-'+r[0]);
@@ -45,26 +106,7 @@ if(!standalone){
 const today=document.createElement('section');today.id='history-today';today.className='section hx-feature-section';
 today.innerHTML='<div class="hx-heading"><h1 id="hx-today-title"></h1><div class="hx-controls"><time class="hx-date" id="hx-date"></time><button type="button" class="hx-control" id="hx-refresh"></button></div></div><p class="lead" id="hx-today-lead"></p><div class="rule"></div><div id="hx-events" class="hx-grid"></div><p id="hx-day-status" class="hx-status" role="status"></p><a class="hx-source" id="hx-day-link" target="_blank" rel="noopener noreferrer"></a>';
 if(page==='today')main.append(today);
-const guide=document.createElement('section');guide.id='history-guide';guide.className='section hx-feature-section';
-guide.innerHTML='<h1 id="hx-guide-title"></h1><p class="lead" id="hx-guide-lead"></p><div class="rule"></div><div class="hx-guide"><div id="hx-topics" class="hx-topics" role="group"></div><div class="hx-guide-detail"><h3 id="hx-story-title"></h3><p id="hx-story-text"></p><div class="hx-controls"><button id="hx-listen" class="hx-control" type="button"></button><button id="hx-stop" class="hx-control" type="button" disabled></button></div><div id="hx-guide-status" class="hx-status" role="status"></div></div></div>';
-if(page==='guide')main.append(guide);
-let topic=0, speaking=false, utterance=null, speechStatus='',requestId=0,lastDay='',lastLang='',searchController=null;
-const synth=window.speechSynthesis;
-function guideLabels(){const c=C[lang()];$('hx-guide-status').textContent=speechStatus?c[speechStatus]:'';$('hx-listen').disabled=speaking;$('hx-stop').disabled=!speaking}
-function stopVoice(){const old=utterance;utterance=null;if(old&&synth)synth.cancel();speaking=false;speechStatus='';guideLabels()}
-function selectGuide(n){stopVoice();topic=n;renderGuide()}
-function renderGuide(){const l=lang(),c=C[l];$('hx-topics').replaceChildren();$('hx-topics').setAttribute('aria-label',c.topics);
-guides.forEach((row,n)=>{const b=document.createElement('button');b.type='button';b.className='hx-control';b.textContent=row[ix(l)][0];b.setAttribute('aria-pressed',String(n===topic));b.onclick=()=>selectGuide(n);$('hx-topics').append(b)});
-const [title,story]=guides[topic][ix(l)];$('hx-story-title').textContent=title;$('hx-story-text').textContent=story;$('hx-listen').textContent=c.listen;$('hx-stop').textContent=c.stop;guideLabels()}
-if(page==='guide'){$('hx-stop').onclick=stopVoice;
-$('hx-listen').onclick=()=>{stopVoice();const l=lang();if(!synth||!window.SpeechSynthesisUtterance){speechStatus='noVoice';guideLabels();return}
-const voices=synth.getVoices(),matches=voices.filter(v=>v.lang.toLowerCase().split(/[-_]/)[0]===l);
-if(!matches.length){speechStatus='noVoice';guideLabels();return}
-const u=new SpeechSynthesisUtterance(guides[topic][ix(l)].join('. '));u.voice=matches.find(v=>v.localService)||matches[0];u.lang=u.voice.lang;u.rate=.9;utterance=u;speaking=true;speechStatus='speaking';guideLabels();
-u.onend=()=>{if(utterance!==u)return;utterance=null;speaking=false;speechStatus='done';guideLabels()};
-u.onerror=()=>{if(utterance!==u)return;utterance=null;speaking=false;speechStatus='error';guideLabels()};
-try{synth.speak(u)}catch{u.onerror()}};
-synth?.getVoices();window.addEventListener('pagehide',()=>{if(utterance)synth?.cancel()});}
+let requestId=0,lastDay='',lastLang='',searchController=null;
 const months={kk:['қаңтар','ақпан','наурыз','сәуір','мамыр','маусым','шілде','тамыз','қыркүйек','қазан','қараша','желтоқсан'],ru:['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'],en:['January','February','March','April','May','June','July','August','September','October','November','December']};
 const dayTitle=(d,l)=>l==='en'?months.en[d.getMonth()]+' '+d.getDate():d.getDate()+' '+months[l][d.getMonth()];
 const dateKey=d=>String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -148,10 +190,10 @@ if(page==='game')$('hx-game-restart').onclick=newGame;
 
 function render(){
  const c=C[lang()];
- for(const [id,key] of [['hx-today-title','today'],['hx-today-lead','todayLead'],['hx-guide-title','guide'],['hx-guide-lead','guideLead'],['hx-day-link','wiki'],['hx-refresh','refresh']])if($(id))$(id).textContent=c[key];
- if(page==='guide')renderGuide();else if(page==='game')renderGame();else if(page==='today')updateDate();
+ for(const [id,key] of [['hx-today-title','today'],['hx-today-lead','todayLead'],['hx-day-link','wiki'],['hx-refresh','refresh']])if($(id))$(id).textContent=c[key];
+ if(page==='game')renderGame();else if(page==='today')updateDate();
 }
-document.addEventListener('history-language-change',()=>{if(page==='guide')stopVoice();render()});
+document.addEventListener('history-language-change',render);
 if(page==='today'){
  $('hx-refresh').onclick=()=>updateDate(true);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateDate()});
