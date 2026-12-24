@@ -6,6 +6,10 @@ ru:{today:'Сегодня в истории',todayLead:'Исторические
 en:{today:'Today in history',todayLead:'Historical events on this date and their sources.',source:'Source ↗',loading:'Finding events for this date…',empty:'No short entries found. Open the encyclopedia page for this date.',wiki:'Open this date in Wikipedia',fallback:'Sources in another language are shown below.',refresh:'Refresh'}
 };
 const facts={
+"12-24":[[1951, ["Ливияның тәуелсіздігі", "Независимость Ливии", "Libyan independence"], ["Ливия тәуелсіз мемлекет болып жарияланды.", "Ливия была провозглашена независимым государством.", "Libya was proclaimed an independent state."], "https://digitallibrary.un.org/record/704492/files/A_1949_Add-1-EN.pdf#page=35"], [1968, ["Apollo 8 Ай орбитасына шықты", "Apollo 8 вышел на орбиту Луны", "Apollo 8 entered lunar orbit"], ["Ғарышкерлер мінген Apollo 8 кемесі алғаш рет Айды айнала ұшты.", "Apollo 8 стал первым пилотируемым кораблём на орбите Луны.", "Apollo 8 became the first crewed spacecraft in lunar orbit."], "https://www.nasa.gov/missions/apollo/apollo-8-christmas-at-the-moon/"]],
+"12-25":[[2021, ["James Webb телескопы ұшырылды", "Запуск телескопа James Webb", "James Webb Space Telescope launched"], ["Ғарыш телескопы галактикалар мен жұлдыздарды зерттеу үшін ұшырылды.", "Космический телескоп отправился изучать галактики и звёзды.", "The space telescope launched to study galaxies and stars."], "https://science.nasa.gov/mission/webb/launch/"]],
+"12-26":[[1898, ["Радийдің ашылуы жарияланды", "Объявлено об открытии радия", "Discovery of radium announced"], ["Мария және Пьер Кюри жаңа химиялық элементтің ашылғанын жариялады.", "Мария и Пьер Кюри объявили об открытии нового химического элемента.", "Marie and Pierre Curie announced the discovery of a new chemical element."], "https://edu.rsc.org/resources/on-this-day-dec-26--radium-was-discovered/11226.article"], [1991, ["КСРО-ның ресми тарауы", "Официальный распад СССР", "Formal dissolution of the USSR"], ["Жоғарғы Кеңес Кеңес Одағының тарауын ресми түрде бекітті.", "Верховный Совет официально оформил прекращение существования СССР.", "The Supreme Soviet formally dissolved the Soviet Union."], "https://www.elibrary.imf.org/downloadpdf/display/book/9781616350840/ch002.pdf#page=17"]],
+
 '12-23':[[1947,['Алғашқы транзистордың көрсетілімі','Демонстрация первого транзистора','Demonstration of the first transistor'],['Джон Бардин мен Уолтер Браттейн Bell зертханасында жаңа электрондық құрылғыны көрсетті.','Джон Бардин и Уолтер Браттейн представили новое электронное устройство в Bell Labs.','John Bardeen and Walter Brattain presented their new electronic device at Bell Labs.'],'https://www.computerhistory.org/tdih/december/23/'],[1913,['АҚШ Федералдық резерв жүйесінің құрылуы','Создание Федеральной резервной системы США','Creation of the US Federal Reserve System'],['Президент Вудро Вильсон АҚШ орталық банк жүйесінің негізін қалаған заңға қол қойды.','Президент Вудро Вильсон подписал закон, положивший начало центральной банковской системе США.','President Woodrow Wilson signed the law that established the US central banking system.'],'https://www.federalreservehistory.org/essays/federal-reserve-act-signed']],
 '12-16':[[1991,['Қазақстанның тәуелсіздігі','Независимость Казахстана','Kazakhstan’s independence'],['Мемлекеттік тәуелсіздік туралы конституциялық заң қабылданды.','Принят конституционный закон о государственной независимости.','The constitutional law on state independence was adopted.'],'https://adilet.zan.kz/kaz/docs/Z910004400_']]
 };
@@ -112,17 +116,66 @@ const months={kk:['қаңтар','ақпан','наурыз','сәуір','ма�
 const dayTitle=(d,l)=>l==='en'?months.en[d.getMonth()]+' '+d.getDate():d.getDate()+' '+months[l][d.getMonth()];
 const dateKey=d=>String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const wikiURL=(l,title)=>'https://'+l+'.wikipedia.org/wiki/'+encodeURIComponent(title.replace(/ /g,'_'));
-const positive=/museum|universit|library|telescope|scient|discover|invent|transistor|spacecraft|satellite|exhibition|publication|composer|orchestra|book|theatre|theater|academy|constitution|музей|университет|библиотек|телескоп|наук|открыти|изобрет|транзистор|спутник|космическ|выставк|публикац|оркестр|книг|театр|академ|конституц|мұражай|кітапхана|ғылым|өнертабыс|ғарыш|жер серігі|көрме|басылым|кітап|тәуелсіз/i;
+const positive=/space telescope|space station|spaceflight|astronom|planetarium|observator|independence|invention|university|research institute|literature|астроном|обсерватор|независимост|литератур|университет|ғарыш|тәуелсіздік|астроном|әдебиет|университет|museum|universit|library|telescope|scient|discover|invent|transistor|spacecraft|satellite|exhibition|publication|composer|orchestra|book|theatre|theater|academy|constitution|музей|университет|библиотек|телескоп|наук|открыти|изобрет|транзистор|спутник|космическ|выставк|публикац|оркестр|книг|театр|академ|конституц|мұражай|кітапхана|ғылым|өнертабыс|ғарыш|жер серігі|көрме|басылым|кітап|тәуелсіз/i;
 const negative=/kill|dead|death|died|injur|shoot|attack|war\b|battle|bomb|terror|massacre|suicide|murder|assassin|execution|weapon|gun|nuclear|drug|alcohol|tobacco|gambl|crash|disaster|rape|sex|войн|убий|убит|погиб|ранен|атак|расстрел|взрыв|бои?\b|террор|суицид|самоуб|казн|оруж|ядер|наркот|алкогол|табак|авари|катастроф|смерт|секс|соғыс|шайқас|шабуыл|қаза|қайтыс|өлтір|жарақат|қару|жарыл|апат|есірткі|жыныс/i;
 function addCard(year,title,description,url,sourceLabel){const el=document.createElement('article');el.className='hx-card';const y=document.createElement('div');y.className='hx-year';y.textContent=year;const h=document.createElement('h3');h.textContent=title;el.append(y,h);if(description){const p=document.createElement('p');p.textContent=description;el.append(p)}const a=document.createElement('a');a.className='hx-source';a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=sourceLabel;el.append(a);$('hx-events').append(el)}
-async function feed(l,d,signal){const [m,day]=dateKey(d).split('-');const res=await fetch('https://'+l+'.wikipedia.org/api/rest_v1/feed/onthisday/events/'+m+'/'+day,{signal,credentials:'omit'});if(!res.ok)throw Error('feed');const j=await res.json();return (j.events||[]).filter(e=>Number.isInteger(e.year)&&positive.test(e.text)&&!negative.test(e.text)).map(e=>{const page=(e.pages||[]).find(p=>p.normalizedtitle&&positive.test(p.normalizedtitle+' '+(p.description||''))&&!negative.test(p.normalizedtitle+' '+(p.description||'')));return page?{year:e.year,title:page.normalizedtitle,url:wikiURL(l,page.normalizedtitle)}:null}).filter(Boolean)}
-async function updateDate(force=false){const d=new Date(),key=dateKey(d),l=lang(),c=C[l];if(!force&&key===lastDay&&l===lastLang)return;lastDay=key;lastLang=l;const id=++requestId;searchController?.abort();searchController=new AbortController();const controller=searchController;const timer=setTimeout(()=>controller.abort(),10000);
-$('hx-date').textContent=dayTitle(d,l);$('hx-date').dateTime=d.getFullYear()+'-'+key;$('hx-day-link').href=wikiURL(l,dayTitle(d,l));$('hx-events').replaceChildren();$('hx-day-status').textContent=c.loading;
-const local=facts[key]||[];local.forEach(row=>addCard(row[0],row[1][ix(l)],row[2][ix(l)],row[3],c.source));
-try{let entries=[],used=l;for(const candidate of (l==='kk'?['kk','ru','en']:l==='ru'?['ru','en']:['en'])){if(controller.signal.aborted)break;try{entries=await feed(candidate,d,controller.signal);if(entries.length){used=candidate;break}}catch{}}
-if(id!==requestId)return;let remoteCount=0;const seen=new Set(local.map(r=>r[0]));for(const e of entries){if(seen.has(e.year))continue;seen.add(e.year);addCard(e.year,e.title,'',e.url,c.source);remoteCount++;if($('hx-events').children.length>=4)break}
-$('hx-day-status').textContent=remoteCount&&used!==l?c.fallback:$('hx-events').children.length?'':c.empty;
-}catch{if(id===requestId)$('hx-day-status').textContent=local.length?'':c.empty}finally{clearTimeout(timer)}
+async function fetchJSON(url,outer,ms=4000){
+ const ctrl=new AbortController(),abort=()=>ctrl.abort();
+ if(outer.aborted)throw Error('aborted');
+ outer.addEventListener('abort',abort,{once:true});const timer=setTimeout(abort,ms);
+ try{const res=await fetch(url,{signal:ctrl.signal,credentials:'omit'});if(!res.ok)throw Error('feed');return await res.json()}
+ finally{clearTimeout(timer);outer.removeEventListener('abort',abort)}
+}
+const safeTitle=t=>typeof t==='string'&&t.length>2&&t.length<=140&&positive.test(t)&&!negative.test(t);
+async function feed(l,d,signal){
+ const [m,day]=dateKey(d).split('-');
+ const j=await fetchJSON('https://'+l+'.wikipedia.org/api/rest_v1/feed/onthisday/events/'+m+'/'+day,signal);
+ return (j.events||[]).filter(e=>Number.isInteger(e.year)&&positive.test(e.text)&&!negative.test(e.text)).map(e=>{
+ const p=(e.pages||[]).find(p=>safeTitle(p.normalizedtitle)||((positive.test(p.normalizedtitle+' '+(p.description||'')))&&!negative.test(p.normalizedtitle+' '+(p.description||''))));
+ return p&&p.normalizedtitle?{year:e.year,title:p.normalizedtitle,url:wikiURL(l,p.normalizedtitle)}:null}).filter(Boolean);
+}
+async function actionFeed(d,signal){
+ const title=dayTitle(d,'en');
+ const query=new URLSearchParams({action:'parse',page:title,prop:'text',section:'1',format:'json',formatversion:'2',origin:'*'});
+ const j=await fetchJSON('https://en.wikipedia.org/w/api.php?'+query,signal,5000);
+ const html=j.parse?.text;if(typeof html!=='string')return [];
+ const doc=new DOMParser().parseFromString(html,'text/html');
+ const heading=doc.querySelector('h2');
+ if(heading&&!/events/i.test(heading.textContent))return [];
+ const result=[];
+ for(const li of doc.querySelectorAll('li')){
+  const str=li.textContent.trim(),match=str.match(/^([0-9]{1,4})\s*[–—-]/);
+  if(!match||!positive.test(str)||negative.test(str))continue;
+  const link=[...li.querySelectorAll('a[title]')].find(a=>safeTitle(a.title));
+  if(!link)continue;
+  result.push({year:Number(match[1]),title:link.title,url:wikiURL('en',link.title)});
+ }
+ return result;
+}
+const readCached=(key,l)=>{try{const v=JSON.parse(localStorage.getItem('tarih-day-v2:'+key+':'+l)||'null');return v&&Array.isArray(v.entries)?v:null}catch{return null}};
+const cache=(key,l,v)=>{try{localStorage.setItem('tarih-day-v2:'+key+':'+l,JSON.stringify(v))}catch{}};
+async function updateDate(force=false){
+ const d=new Date(),key=dateKey(d),l=lang(),c=C[l];
+ if(!force&&key===lastDay&&l===lastLang)return;
+ lastDay=key;lastLang=l;const id=++requestId;searchController?.abort();searchController=new AbortController();const controller=searchController;
+ $('hx-date').textContent=dayTitle(d,l);$('hx-date').dateTime=d.getFullYear()+'-'+key;$('hx-day-link').href=wikiURL(l,dayTitle(d,l));$('hx-events').replaceChildren();
+ const local=facts[key]||[];local.forEach(row=>addCard(row[0],row[1][ix(l)],row[2][ix(l)],row[3],c.source));
+ $('hx-day-status').textContent=local.length?'':c.loading;
+ const langs=l==='kk'?['kk','ru','en']:l==='ru'?['ru','en']:['en'];
+ try{
+  let entries=[],used=l;
+  const results=await Promise.all(langs.map(async candidate=>{try{return await feed(candidate,d,controller.signal)}catch{return []}}));
+  const idx=results.findIndex(e=>e.length);
+  if(idx>=0){entries=results[idx];used=langs[idx]}else{
+    try{entries=await actionFeed(d,controller.signal);used='en'}catch{}
+  }
+  if(id!==requestId||controller.signal.aborted)return;
+  if(entries.length)cache(key,l,{entries,used});
+  else {const saved=readCached(key,l);if(saved){entries=saved.entries;used=saved.used}}
+  const seen=new Set(local.map(r=>r[0]));let remoteCount=0;
+  for(const e of entries){if(seen.has(e.year))continue;seen.add(e.year);addCard(e.year,e.title,'',e.url,c.source);remoteCount++;if($('hx-events').children.length>=4)break}
+  $('hx-day-status').textContent=remoteCount&&used!==l?c.fallback:$('hx-events').children.length?'':c.empty;
+ }catch{if(id===requestId)$('hx-day-status').textContent=local.length?'':c.empty}
 }
 // A bilingual/trilingual, offline matching game with original educational prompts.
 const gameCopy={
